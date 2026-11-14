@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -16,7 +18,8 @@ import androidx.annotation.RequiresApi;
 
 /**
  * Shows one dashboard by opening the grafana-website in a web-view.
- * The web-view keeps the session-cookie of grafana, so the user has to log in on the website only once.
+ * The session of the user is handed over to the web-view before (see Navigation.showDashboard), so the login-page of
+ * grafana is not shown.
  * The back-navigation goes back inside the web-view first and closes this activity only when the web-view has no
  * history any more.
  */
@@ -62,6 +65,17 @@ public final class DashboardActivity extends Activity {
         } else {
             webView.restoreState(savedInstanceState);
         }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        Navigation.createMenu(this, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        return Navigation.handleMenuItem(this, item) || super.onOptionsItemSelected(item);
     }
 
     @Override

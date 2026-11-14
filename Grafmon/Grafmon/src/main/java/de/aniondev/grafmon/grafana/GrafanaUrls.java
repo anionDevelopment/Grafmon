@@ -64,7 +64,14 @@ public final class GrafanaUrls {
     }
 
     /**
-     * @return The address of the search-api which returns all dashboards the used api-token can access.
+     * @return The address the login-page of grafana sends the username and the password to.
+     */
+    public String getLoginUrl() {
+        return serverUrl + "/login";
+    }
+
+    /**
+     * @return The address of the search-api which returns all dashboards the logged-in user can access.
      */
     public String getDashboardSearchUrl() {
         return serverUrl + "/api/search?type=dash-db";

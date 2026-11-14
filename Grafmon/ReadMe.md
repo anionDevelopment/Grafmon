@@ -2,14 +2,19 @@
 
 ## Purpose
 
-`Grafmon` is an android-app (java) to view the dashboards of a self-hosted grafana-instance.
+`Grafmon` is an android-app (java) to view the dashboards of self-hosted grafana-instances.
 
 ## Usage
 
-1. Create a service-account with the role "Viewer" in grafana and create a token for it.
-2. Open the settings of the app (menu in the top-right corner) and enter the address of the grafana-instance (for example `https://grafana.example.com`) and the token.
-3. The app lists all dashboards the token can access. Tap on a dashboard to open it.
-4. The dashboard is shown by the grafana-website in kiosk-mode. When opening the first dashboard, log in on the website; the session is kept.
+1. Open "Settings" (menu in the top-right corner) and add one or more grafana-servers, each with its address (for example `https://grafana.example.com`), a username and a password.
+2. The home-screen ("Home" in the menu) lists all configured servers. The icon of a server states whether it is reachable and whether the login works there:
+   - green check-mark: reachable and the login works. A tap shows the dashboards of the server. On that page "Copy link" in the menu copies the address of the grafana-instance into the clipboard.
+   - yellow warning: reachable, but the login does not work. A tap shows the error-message.
+   - red cross: not reachable. A tap shows the error-message.
+3. A tap on a dashboard shows it (the grafana-website in kiosk-mode). The app logs in itself and hands the session over to the web-view, so the login-page of grafana is not shown.
+4. Optionally choose a default dashboard in the settings. When the app is started, it is shown directly if its server is reachable, the login works and the dashboard exists; otherwise the home-screen is shown.
+
+The app logs in the same way the login-page of grafana does (`POST /login`), so it only works with users which can log in with a username and a password (not with users which only log in via OAuth or LDAP-proxies).
 
 ## Structure
 
@@ -36,6 +41,8 @@ Like all gradle-tasks, the visual-regression-tests run on the android-task-runne
 
 ## Open points
 
+- The passwords of the grafana-servers are stored unencrypted in the private storage of the app (which is excluded from backups). Encrypting them with the android-keystore would protect them on a rooted device as well.
+- Every check of a server on the home-screen logs in and therefore creates a new session on the grafana-instance. Grafana removes unused sessions after its configured inactivity-lifetime.
 - The release-build is signed with the debug-key of the build-machine. A real signing-configuration (keystore) is required before the app is distributed, otherwise an update can not be installed over a previous installation which was signed with another key.
 
 ## Further information
