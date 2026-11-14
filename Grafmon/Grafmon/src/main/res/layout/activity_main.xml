@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- fitsSystemWindows: the app targets android 15+, where the content is drawn edge-to-edge (behind the action-bar and the system-bars). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
     <ListView
         android:id="@+id/dashboard_list"
@@ -17,4 +19,4 @@
         android:padding="24dp"
         android:textAppearance="?android:attr/textAppearanceMedium" />
 
-</merge>
+</FrameLayout>

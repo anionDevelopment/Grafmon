@@ -43,6 +43,19 @@
           "bud"
         ],
         "allowcustomarguments": true
+      },
+      {
+        "label": "Update: Visual-regression-baselines",
+        "command": "python UpdateVisualRegressionBaselines.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/Other/Scripts"
+        },
+        "aliases": [
+          "uvrb"
+        ],
+        "allowcustomarguments": true
       }
     ]
   },

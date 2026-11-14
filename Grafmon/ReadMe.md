@@ -25,6 +25,15 @@ What the scripts run:
 - `Other/QualityCheck/Linting.py`: `gradlew lintDebug`. The ruleset is configured in the `lint`-block of `Grafmon/build.gradle`.
 - `Other/QualityCheck/RunTestcases.py`: `gradlew createDebugUnitTestCoverageReport`, which runs the jvm-unit-tests and generates their coverage-report.
 
+## Visual-regression-tests
+
+`Grafmon/src/test/java/de/aniondev/grafmon/visualregression/VisualRegressionTests.java` captures screenshots of the pages of the app with [roborazzi](https://github.com/takahirom/roborazzi) (rendered by robolectric, so no emulator is required). The baseline-images are located in `Other/Resources/VisualRegressionBaselines` and belong to the repository.
+
+- `Other/QualityCheck/RunTestcases.py` compares the screenshots with the baselines (`gradlew verifyRoborazziDebug`). If a comparison fails, the actual images and the comparison-images are stored in `Other/Artifacts/VisualRegressionTestFailures`.
+- If the appearance of the app was changed intentionally, regenerate the baselines with `task uvrb` in the repository-root (or `Other/QualityCheck/UpdateVisualRegressionBaselines.py`), review the changed images and commit them together with the change.
+
+Like all gradle-tasks, the visual-regression-tests run on the android-task-runner, both locally and in the build-pipeline. Therefore the screenshots are always rendered in the same environment and the baselines are reproducible.
+
 ## Open points
 
 - The release-build is signed with the debug-key of the build-machine. A real signing-configuration (keystore) is required before the app is distributed, otherwise an update can not be installed over a previous installation which was signed with another key.
