@@ -1,0 +1,3 @@
+[codespell]
+skip = ./.git,*/Other/Artifacts,*/Other/Resources/Artifacts,*/Other/Metrics,*/Other/Logs,*/Other/Resources/DependentCodeUnits,*/TestCoverageHistory,*/TestCoverageBadges,*/build,*/.gradle,*/__pycache__,*/.ScriptCollection/Cache,*.svg,*/gradlew,*/gradlew.bat
+# The gradle-wrapper (gradlew/gradlew.bat) is third-party tooling.

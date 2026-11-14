@@ -1,0 +1,12 @@
+@startuml CodeUnits-Overview
+skinparam defaultFontName "DejaVu Sans"
+title CodeUnits of Grafmon
+
+[Grafmon]
+note as GrafmonNote
+  Grafmon is an android-app to view the dashboards of a self-hosted grafana-instance.
+end note
+Grafmon .. GrafmonNote
+
+
+@enduml

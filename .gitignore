@@ -1,0 +1,8 @@
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/*.lock
+Other/Logs
+Other/Resources/Artifacts
+__pycache__/
+*.pyc
+/.notes/

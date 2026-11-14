@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<productinformation xmlns="https://projects.aniondev.de/PublicProjects/Common/ProjectTemplates/-/tree/v3.0.4/Conventions/RepositoryStructure/CommonProjectStructure">
+  <producttitle>Grafmon</producttitle>
+  <remoteaddress>https://github.com/anionDevelopment/Grafmon</remoteaddress>
+  <requiredenvironmentvariables>
+    <requiredenvironmentvariable>Runner_Android_URL</requiredenvironmentvariable>
+    <requiredenvironmentvariable>Runner_Android_Username</requiredenvironmentvariable>
+    <requiredenvironmentvariable>Runner_Android_Password</requiredenvironmentvariable>
+  </requiredenvironmentvariables>
+</productinformation>
