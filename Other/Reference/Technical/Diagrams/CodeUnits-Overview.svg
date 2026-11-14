@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="DESCRIPTION" style="width:596px;height:190px;background:#FFFFFF;" width="596px" height="190px" viewBox="0 0 596 190" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">
+  <defs />
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="2">
+      <text x="207.636" y="22.995" fill="#000" font-size="14" textLength="174.132" font-weight="700" font-family="'DejaVu Sans'">CodeUnits of Grafmon</text>
+    </g>
+    <g class="entity" data-qualified-name="Grafmon" id="ent0001" data-source-line="4">
+      <rect x="243.11" y="44.297" width="101.188" height="46.297" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <rect x="324.298" y="49.297" width="15" height="10" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="322.298" y="51.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="322.298" y="55.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="258.11" y="77.292" fill="#000" font-size="14" textLength="61.188" font-family="'DejaVu Sans'">Grafmon</text>
+    </g>
+    <g class="entity" data-qualified-name="GrafmonNote" id="ent0002" data-source-line="6">
+      <path d="M6,150.597 L6,175.73 A0,0 0 0 0 6,175.73 L581.404,175.73 A0,0 0 0 0 581.404,175.73 L581.404,160.597 L571.404,150.597 L297.7,150.597 L293.7,90.657 L289.7,150.597 L6,150.597 A0,0 0 0 0 6,150.597" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <path d="M571.404,150.597 L571.404,160.597 L581.404,160.597 L571.404,150.597" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <text x="12" y="167.664" fill="#000" font-size="13" textLength="554.404" font-family="'DejaVu Sans'">Grafmon is an android-app to view the dashboards of a self-hosted grafana-instance.</text>
+    </g>
+  </g>
+</svg>

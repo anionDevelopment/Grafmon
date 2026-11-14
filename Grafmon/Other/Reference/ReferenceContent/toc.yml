@@ -1,0 +1,4 @@
+- name: Hints
+  href: Hints.md
+- name: How to build
+  href: HowToBuild.md

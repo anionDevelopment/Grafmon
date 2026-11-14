@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grafmon</string>
+    <string name="settings">Settings</string>
+    <string name="refresh">Refresh</string>
+    <string name="save">Save</string>
+    <string name="server_url">URL of the grafana-instance</string>
+    <string name="server_url_hint">https://grafana.example.com</string>
+    <string name="api_token">API-token (service-account-token)</string>
+    <string name="api_token_hint">glsa_…</string>
+    <string name="settings_explanation">The API-token is used to list the dashboards. To show a dashboard, the grafana-website is opened, so you have to log in there once (the session is kept).</string>
+    <string name="settings_missing">Please configure the URL of the grafana-instance and an API-token in the settings.</string>
+    <string name="loading">Loading dashboards…</string>
+    <string name="no_dashboards">No dashboards found.</string>
+    <string name="loading_failed">Loading the dashboards failed: %1$s</string>
+    <string name="invalid_server_url">The URL must start with http:// or https:// and contain a host.</string>
+    <string name="api_token_missing">The API-token must not be empty.</string>
+</resources>
