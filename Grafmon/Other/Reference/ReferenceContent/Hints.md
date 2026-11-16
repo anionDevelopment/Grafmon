@@ -14,6 +14,8 @@ All gradle-tasks (build, linting, testcases, bill-of-materials) require the andr
 
 The gradle-version is pinned by the gradle-wrapper (`Grafmon/gradle/wrapper/gradle-wrapper.properties`), the versions of the plugins and dependencies are pinned in `Grafmon/build.gradle`.
 
+Regenerating the pictures (see `Other/Resources/PictureGenerationScripts`) additionally requires the python-package `Pillow`. It is not required to build the codeunit, because the generated pictures are part of the repository.
+
 ## IDE
 
 The recommended IDE for this codeunit is [Android Studio](https://developer.android.com/studio) (open the folder `Grafmon/Grafmon`).

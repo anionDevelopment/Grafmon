@@ -45,6 +45,19 @@
         "allowcustomarguments": true
       },
       {
+        "label": "Update: Pictures",
+        "command": "python GenerateAllPictures.py",
+        "args": [],
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}/Grafmon/Other/Resources/PictureGenerationScripts"
+        },
+        "aliases": [
+          "up"
+        ],
+        "allowcustomarguments": true
+      },
+      {
         "label": "Update: Visual-regression-baselines",
         "command": "python UpdateVisualRegressionBaselines.py",
         "args": [],
