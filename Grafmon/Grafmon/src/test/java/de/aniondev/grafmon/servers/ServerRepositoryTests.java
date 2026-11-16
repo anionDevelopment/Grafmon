@@ -53,7 +53,7 @@ public class ServerRepositoryTests {
 
     @Test
     public void savedServerCanBeLoaded() {
-        GrafanaServer server = new GrafanaServer("1", "https://grafana.example.com", "admin", "secret");
+        GrafanaServer server = new GrafanaServer("1", "Grafana", "https://grafana.example.com", "admin", "secret");
 
         new ServerRepository(application).save(server);
 
@@ -62,7 +62,7 @@ public class ServerRepositoryTests {
 
     @Test
     public void passwordIsStoredEncrypted() {
-        new ServerRepository(application).save(new GrafanaServer("1", "https://grafana.example.com", "admin", "very-secret-password"));
+        new ServerRepository(application).save(new GrafanaServer("1", "Grafana", "https://grafana.example.com", "admin", "very-secret-password"));
 
         assertFalse(getAllStoredValues().contains("very-secret-password"));
     }
@@ -73,7 +73,7 @@ public class ServerRepositoryTests {
 
         ServerRepository repository = new ServerRepository(application);
 
-        assertEquals(Arrays.asList(new GrafanaServer("1", "https://grafana.example.com", "admin", "very-secret-password")), repository.getAll());
+        assertEquals(Arrays.asList(new GrafanaServer("1", "grafana.example.com", "https://grafana.example.com", "admin", "very-secret-password")), repository.getAll());
         assertFalse(preferences.contains("servers"));
         assertFalse(getAllStoredValues().contains("very-secret-password"));
         assertTrue(getAllStoredValues().contains(new FakePasswordCipher().encrypt("very-secret-password")));

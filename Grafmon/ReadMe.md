@@ -6,7 +6,7 @@
 
 ## Usage
 
-1. Open "Settings" (menu in the top-right corner) and add one or more grafana-servers, each with its address (for example `https://grafana.example.com`), a username and a password.
+1. Open "Settings" (menu in the top-right corner) and add one or more grafana-servers, each with an optional label, its address (for example `https://grafana.example.com`), a username and a password. The label is the name of the server in the app: it is shown instead of the address in the lists of the servers and in the title of the page which shows the dashboards of the server. If the label is left empty, the domain of the address (for example `grafana.example.com`) is used as label when the server is saved.
 2. The home-screen ("Home" in the menu, next to which the version of the app is shown) lists all configured servers. The icon of a server states whether it is reachable and whether the login works there:
    - green check-mark: reachable and the login works. A tap shows the dashboards of the server. On that page "Copy link" in the menu copies the address of the grafana-instance into the clipboard.
    - yellow warning: reachable, but the login does not work. A tap shows the error-message.

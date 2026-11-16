@@ -79,10 +79,10 @@ public class PlayStoreScreenshots {
         ServerRepository serverRepository = new ServerRepository(application);
         serverRepository.deleteAll();
         new DefaultDashboardRepository(application).delete();
-        serverRepository.save(new GrafanaServer("1", "https://" + HOST_OF_COMPANY, "admin", "secret"));
-        serverRepository.save(new GrafanaServer("2", "https://" + HOST_OF_HOME_LAB, "admin", "secret"));
-        serverRepository.save(new GrafanaServer("3", "https://" + HOST_OF_CUSTOMER, "viewer", "outdated-password"));
-        serverRepository.save(new GrafanaServer("4", "https://" + HOST_OF_OFFLINE_SERVER, "admin", "secret"));
+        serverRepository.save(new GrafanaServer("1", "Production", "https://" + HOST_OF_COMPANY, "admin", "secret"));
+        serverRepository.save(new GrafanaServer("2", "Home lab", "https://" + HOST_OF_HOME_LAB, "admin", "secret"));
+        serverRepository.save(new GrafanaServer("3", "Customer", "https://" + HOST_OF_CUSTOMER, "viewer", "outdated-password"));
+        serverRepository.save(new GrafanaServer("4", "Staging", "https://" + HOST_OF_OFFLINE_SERVER, "admin", "secret"));
 
         grafana = new FakeGrafanaServer(PORT_OF_FAKE_GRAFANA_SERVER, "admin", "secret");
         grafana.setDashboards("["

@@ -72,7 +72,7 @@ public class StartActivityTests {
     }
 
     private void defineDefaultDashboard(String password, String dashboardUid) {
-        new ServerRepository(application).save(new GrafanaServer("1", grafana.getUrl(), "admin", password));
+        new ServerRepository(application).save(new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", password));
         new DefaultDashboardRepository(application).save(new DefaultDashboard("1", dashboardUid, "Servers"));
     }
 

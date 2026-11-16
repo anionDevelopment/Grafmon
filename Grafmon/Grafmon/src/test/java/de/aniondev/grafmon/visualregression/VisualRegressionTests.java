@@ -93,9 +93,9 @@ public class VisualRegressionTests {
     }
 
     private void addServers() {
-        serverRepository.save(new GrafanaServer("1", grafana.getUrl(), "admin", "secret"));
-        serverRepository.save(new GrafanaServer("2", grafana.getUrl(), "viewer", "wrong-password"));
-        serverRepository.save(new GrafanaServer("3", URL_OF_UNREACHABLE_SERVER, "admin", "secret"));
+        serverRepository.save(new GrafanaServer("1", "Production", grafana.getUrl(), "admin", "secret"));
+        serverRepository.save(new GrafanaServer("2", GrafanaServer.getDefaultLabel(grafana.getUrl()), grafana.getUrl(), "viewer", "wrong-password"));
+        serverRepository.save(new GrafanaServer("3", "Staging", URL_OF_UNREACHABLE_SERVER, "admin", "secret"));
     }
 
     private static void capture(View view, String name) {

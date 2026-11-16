@@ -58,7 +58,7 @@ public final class DashboardsActivity extends Activity {
             Navigation.showHomeScreen(this);
             return;
         }
-        setTitle(server.getUrl());
+        setTitle(server.getLabel());
         loadDashboards(server);
     }
 

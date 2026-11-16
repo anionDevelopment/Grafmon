@@ -100,7 +100,7 @@ public final class SettingsActivity extends Activity {
             defaultDashboardText.setText(R.string.no_default_dashboard);
             removeDefaultDashboardButton.setVisibility(View.GONE);
         } else {
-            defaultDashboardText.setText(getString(R.string.default_dashboard_description, defaultDashboard.getDashboardTitle(), server.getUrl()));
+            defaultDashboardText.setText(getString(R.string.default_dashboard_description, defaultDashboard.getDashboardTitle(), server.getLabel()));
             removeDefaultDashboardButton.setVisibility(View.VISIBLE);
         }
     }

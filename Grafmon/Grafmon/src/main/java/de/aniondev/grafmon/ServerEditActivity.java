@@ -27,6 +27,7 @@ public final class ServerEditActivity extends Activity {
 
     private ServerRepository serverRepository;
     private String serverId;
+    private EditText labelInput;
     private EditText urlInput;
     private EditText usernameInput;
     private EditText passwordInput;
@@ -36,6 +37,7 @@ public final class ServerEditActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_server_edit);
         serverRepository = new ServerRepository(this);
+        labelInput = findViewById(R.id.server_label);
         urlInput = findViewById(R.id.server_url);
         usernameInput = findViewById(R.id.server_username);
         passwordInput = findViewById(R.id.server_password);
@@ -49,6 +51,7 @@ public final class ServerEditActivity extends Activity {
         } else {
             setTitle(R.string.edit_server);
             serverId = server.getId();
+            labelInput.setText(server.getLabel());
             urlInput.setText(server.getUrl());
             usernameInput.setText(server.getUsername());
             passwordInput.setText(server.getPassword());
@@ -69,11 +72,16 @@ public final class ServerEditActivity extends Activity {
     }
 
     private void save() {
-        GrafanaServer server = new GrafanaServer(serverId, urlInput.getText().toString(), usernameInput.getText().toString(), passwordInput.getText().toString());
-        if (!GrafanaUrls.isValidServerUrl(server.getUrl())) {
+        String url = urlInput.getText().toString();
+        if (!GrafanaUrls.isValidServerUrl(url)) {
             urlInput.setError(getString(R.string.invalid_server_url));
             return;
         }
+        String label = labelInput.getText().toString().trim();
+        if (label.isEmpty()) {
+            label = GrafanaServer.getDefaultLabel(url);
+        }
+        GrafanaServer server = new GrafanaServer(serverId, label, url, usernameInput.getText().toString(), passwordInput.getText().toString());
         if (server.getUsername().isEmpty()) {
             usernameInput.setError(getString(R.string.username_missing));
             return;

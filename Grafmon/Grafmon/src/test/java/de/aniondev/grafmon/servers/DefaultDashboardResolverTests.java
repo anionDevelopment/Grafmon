@@ -30,7 +30,7 @@ public class DefaultDashboardResolverTests {
 
     @Test
     public void existingDashboardIsResolvedWithItsCurrentPath() {
-        OpenableDashboard result = resolver.resolve(new DefaultDashboard("1", "abc", "Servers"), new GrafanaServer("1", grafana.getUrl(), "admin", "secret"));
+        OpenableDashboard result = resolver.resolve(new DefaultDashboard("1", "abc", "Servers"), new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", "secret"));
 
         assertNotNull(result);
         assertEquals(grafana.getUrl() + "/d/abc/servers-renamed?kiosk", result.getUrls().getDashboardUrl(result.getDashboard()));
@@ -39,12 +39,12 @@ public class DefaultDashboardResolverTests {
 
     @Test
     public void deletedDashboardIsNotResolved() {
-        assertNull(resolver.resolve(new DefaultDashboard("1", "deleted", "Old"), new GrafanaServer("1", grafana.getUrl(), "admin", "secret")));
+        assertNull(resolver.resolve(new DefaultDashboard("1", "deleted", "Old"), new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", "secret")));
     }
 
     @Test
     public void failingLoginIsNotResolved() {
-        assertNull(resolver.resolve(new DefaultDashboard("1", "abc", "Servers"), new GrafanaServer("1", grafana.getUrl(), "admin", "wrong")));
+        assertNull(resolver.resolve(new DefaultDashboard("1", "abc", "Servers"), new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", "wrong")));
     }
 
     @Test
@@ -52,11 +52,11 @@ public class DefaultDashboardResolverTests {
         String url = grafana.getUrl();
         grafana.close();
 
-        assertNull(resolver.resolve(new DefaultDashboard("1", "abc", "Servers"), new GrafanaServer("1", url, "admin", "secret")));
+        assertNull(resolver.resolve(new DefaultDashboard("1", "abc", "Servers"), new GrafanaServer("1", "Grafana", url, "admin", "secret")));
     }
 
     @Test
     public void otherServerIsNotResolved() {
-        assertNull(resolver.resolve(new DefaultDashboard("2", "abc", "Servers"), new GrafanaServer("1", grafana.getUrl(), "admin", "secret")));
+        assertNull(resolver.resolve(new DefaultDashboard("2", "abc", "Servers"), new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", "secret")));
     }
 }

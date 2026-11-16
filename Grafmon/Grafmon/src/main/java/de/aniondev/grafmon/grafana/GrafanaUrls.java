@@ -66,6 +66,13 @@ public final class GrafanaUrls {
     }
 
     /**
+     * @return The host of the address of the grafana-instance, for example "grafana.example.com".
+     */
+    public String getHost() {
+        return serverUrl.getHost();
+    }
+
+    /**
      * @return The normalized address of the grafana-instance (without trailing slash).
      */
     public String getServerUrl() {

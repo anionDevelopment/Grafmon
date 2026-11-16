@@ -8,6 +8,7 @@ import static org.robolectric.Shadows.shadowOf;
 
 import android.app.AlertDialog;
 import android.app.Application;
+import android.content.Intent;
 import android.os.Looper;
 import android.widget.EditText;
 
@@ -22,6 +23,7 @@ import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
 
 import de.aniondev.grafmon.servers.FakePasswordCipher;
+import de.aniondev.grafmon.servers.GrafanaServer;
 import de.aniondev.grafmon.servers.PasswordCipher;
 import de.aniondev.grafmon.servers.PasswordEncryption;
 import de.aniondev.grafmon.servers.ServerRepository;
@@ -50,8 +52,9 @@ public class ServerEditActivityTests {
         PasswordEncryption.setCipher(originalCipher);
     }
 
-    private ServerEditActivity saveNewServer(String url) {
+    private ServerEditActivity saveNewServer(String label, String url) {
         ServerEditActivity activity = Robolectric.buildActivity(ServerEditActivity.class).setup().get();
+        ((EditText) activity.findViewById(R.id.server_label)).setText(label);
         ((EditText) activity.findViewById(R.id.server_url)).setText(url);
         ((EditText) activity.findViewById(R.id.server_username)).setText("admin");
         ((EditText) activity.findViewById(R.id.server_password)).setText("secret");
@@ -62,7 +65,7 @@ public class ServerEditActivityTests {
 
     @Test
     public void serverWithHttpsIsSavedWithoutWarning() {
-        ServerEditActivity activity = saveNewServer("https://grafana.example.com");
+        ServerEditActivity activity = saveNewServer("", "https://grafana.example.com");
 
         assertEquals(1, new ServerRepository(application).getAll().size());
         assertNull(ShadowAlertDialog.getLatestAlertDialog());
@@ -71,7 +74,7 @@ public class ServerEditActivityTests {
 
     @Test
     public void serverWithHttpIsSavedAndAWarningIsShown() {
-        ServerEditActivity activity = saveNewServer("http://grafana.example.com");
+        ServerEditActivity activity = saveNewServer("", "http://grafana.example.com");
 
         assertEquals(1, new ServerRepository(application).getAll().size());
         AlertDialog warning = ShadowAlertDialog.getLatestAlertDialog();
@@ -83,5 +86,29 @@ public class ServerEditActivityTests {
         shadowOf(Looper.getMainLooper()).idle();
 
         assertTrue(activity.isFinishing());
+    }
+
+    @Test
+    public void givenLabelIsSaved() {
+        saveNewServer(" Production ", "https://grafana.example.com");
+
+        assertEquals("Production", new ServerRepository(application).getAll().get(0).getLabel());
+    }
+
+    @Test
+    public void emptyLabelIsReplacedByTheDomainOfTheUrl() {
+        saveNewServer(" ", "https://grafana.example.com:3000/grafana");
+
+        assertEquals("grafana.example.com", new ServerRepository(application).getAll().get(0).getLabel());
+    }
+
+    @Test
+    public void labelOfAnExistingServerIsShownForEditing() {
+        new ServerRepository(application).save(new GrafanaServer("1", "Production", "https://grafana.example.com", "admin", "secret"));
+        Intent intent = new Intent(application, ServerEditActivity.class).putExtra(ServerEditActivity.EXTRA_SERVER_ID, "1");
+
+        ServerEditActivity activity = Robolectric.buildActivity(ServerEditActivity.class, intent).setup().get();
+
+        assertEquals("Production", ((EditText) activity.findViewById(R.id.server_label)).getText().toString());
     }
 }
