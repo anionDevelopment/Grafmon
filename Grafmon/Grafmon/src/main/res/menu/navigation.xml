@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Shows the version of the app. Its text is set by Navigation.createMenu. -->
+    <item
+        android:id="@+id/action_version"
+        android:actionLayout="@layout/menu_item_version"
+        android:showAsAction="always"
+        android:title="@string/version" />
     <item
         android:id="@+id/action_home"
         android:showAsAction="ifRoom"

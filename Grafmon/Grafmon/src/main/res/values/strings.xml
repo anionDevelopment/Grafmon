@@ -3,6 +3,8 @@
     <string name="app_name">Grafmon</string>
     <string name="home">Home</string>
     <string name="settings">Settings</string>
+    <string name="version">Version</string>
+    <string name="version_name">v%1$s</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="choose">Choose</string>

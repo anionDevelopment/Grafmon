@@ -26,6 +26,7 @@ import org.robolectric.annotation.GraphicsMode;
 
 import de.aniondev.grafmon.BackgroundExecution;
 import de.aniondev.grafmon.DashboardsActivity;
+import de.aniondev.grafmon.FixedAppVersion;
 import de.aniondev.grafmon.HomeActivity;
 import de.aniondev.grafmon.grafana.FakeGrafanaServer;
 import de.aniondev.grafmon.servers.DefaultDashboardRepository;
@@ -74,6 +75,7 @@ public class PlayStoreScreenshots {
         originalCipher = PasswordEncryption.getCipher();
         PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
+        FixedAppVersion.apply(application);
         ServerRepository serverRepository = new ServerRepository(application);
         serverRepository.deleteAll();
         new DefaultDashboardRepository(application).delete();

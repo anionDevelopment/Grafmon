@@ -28,6 +28,7 @@ import org.robolectric.annotation.GraphicsMode;
 
 import de.aniondev.grafmon.BackgroundExecution;
 import de.aniondev.grafmon.DashboardsActivity;
+import de.aniondev.grafmon.FixedAppVersion;
 import de.aniondev.grafmon.HomeActivity;
 import de.aniondev.grafmon.R;
 import de.aniondev.grafmon.ServerEditActivity;
@@ -70,6 +71,7 @@ public class VisualRegressionTests {
         originalCipher = PasswordEncryption.getCipher();
         PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
+        FixedAppVersion.apply(application);
         serverRepository = new ServerRepository(application);
         serverRepository.deleteAll();
         new DefaultDashboardRepository(application).delete();

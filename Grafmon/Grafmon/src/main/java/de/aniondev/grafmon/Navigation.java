@@ -1,16 +1,19 @@
 package de.aniondev.grafmon;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.webkit.CookieManager;
+import android.widget.TextView;
 
 import de.aniondev.grafmon.servers.OpenableDashboard;
 
 /**
- * Contains the navigation between the pages of the app, including the menu ("Home" and "Settings") which every page
- * shows.
+ * Contains the navigation between the pages of the app, including the menu (the version of the app, "Home" and
+ * "Settings") which every page shows.
  */
 public final class Navigation {
 
@@ -18,10 +21,23 @@ public final class Navigation {
     }
 
     /**
-     * Adds the menu-items "Home" and "Settings" to the menu of the given page.
+     * Adds the version of the app and the menu-items "Home" and "Settings" to the menu of the given page.
      */
     public static void createMenu(Activity activity, Menu menu) {
         activity.getMenuInflater().inflate(R.menu.navigation, menu);
+        TextView versionText = menu.findItem(R.id.action_version).getActionView().findViewById(R.id.version_text);
+        versionText.setText(activity.getString(R.string.version_name, getVersionName(activity)));
+    }
+
+    /**
+     * @return The version of the app, for example "1.0.1".
+     */
+    public static String getVersionName(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException exception) {
+            throw new IllegalStateException("The app does not find its own package.", exception);
+        }
     }
 
     /**

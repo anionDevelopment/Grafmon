@@ -19,6 +19,22 @@ android {
         versionName = "1.0.1"
     }
 
+    // A productive build is signed with the upload-key for Google Play: ScriptCollection gives it to the gradle-run on the
+    // android-task-runner by the environment-variables "SC_ANDROID_SIGNING_*" (see TFCPS_CodeUnitSpecific_Android in
+    // ScriptCollection). Every other build does not get them and is signed with the debug-key, so it is installable for testing.
+    def isSignedWithUploadKey = System.getenv('SC_ANDROID_SIGNING_STORE_FILE') != null
+
+    signingConfigs {
+        release {
+            if (isSignedWithUploadKey) {
+                storeFile = file(System.getenv('SC_ANDROID_SIGNING_STORE_FILE'))
+                storePassword = System.getenv('SC_ANDROID_SIGNING_STORE_PASSWORD')
+                keyAlias = System.getenv('SC_ANDROID_SIGNING_KEY_ALIAS')
+                keyPassword = System.getenv('SC_ANDROID_SIGNING_KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Required for the task "createDebugUnitTestCoverageReport" which is used by Other/QualityCheck/RunTestcases.py.
@@ -26,9 +42,7 @@ android {
         }
         release {
             minifyEnabled = false
-            // TODO: Use a real signing-configuration (keystore) before the app is distributed. The debug-key is used for now,
-            // so that the resulting apk is installable.
-            signingConfig = signingConfigs.debug
+            signingConfig = isSignedWithUploadKey ? signingConfigs.release : signingConfigs.debug
         }
     }
 
