@@ -15,8 +15,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // versionCode and versionName are set by the build (see Other/CommonTasks.py) out of the version of the codeunit.
-        versionCode = 1000
-        versionName = "0.1.0"
+        versionCode = 1000001
+        versionName = "1.0.1"
     }
 
     buildTypes {

@@ -1,6 +1,7 @@
 package de.aniondev.grafmon;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -82,7 +83,24 @@ public final class ServerEditActivity extends Activity {
             return;
         }
         serverRepository.save(server);
-        finish();
+        if (GrafanaUrls.usesUnencryptedConnection(server.getUrl())) {
+            showWarningAboutUnencryptedConnection();
+        } else {
+            finish();
+        }
+    }
+
+    /**
+     * Advises against using the server via http. The server is already saved when this is shown, so the page is closed
+     * when the warning is closed.
+     */
+    private void showWarningAboutUnencryptedConnection() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.unencrypted_connection_title)
+                .setMessage(R.string.unencrypted_connection_message)
+                .setPositiveButton(android.R.string.ok, null)
+                .setOnDismissListener(dialog -> finish())
+                .show();
     }
 
     private void delete() {

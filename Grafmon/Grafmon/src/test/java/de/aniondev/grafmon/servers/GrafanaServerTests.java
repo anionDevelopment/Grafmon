@@ -11,7 +11,7 @@ import org.junit.Test;
 
 public class GrafanaServerTests {
 
-    private final GrafanaServerListSerializer serializer = new GrafanaServerListSerializer();
+    private final GrafanaServerListSerializer serializer = new GrafanaServerListSerializer(new FakePasswordCipher());
 
     @Test
     public void urlAndUsernameAreTrimmedButPasswordIsNot() {
@@ -52,5 +52,20 @@ public class GrafanaServerTests {
     @Test
     public void invalidStoredListIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> serializer.deserialize("[{\"id\":\"1\"}]"));
+    }
+
+    @Test
+    public void passwordIsNotSerializedInPlainText() {
+        String json = serializer.serialize(List.of(new GrafanaServer("1", "https://grafana.example.com", "admin", "very-secret-password")));
+
+        assertFalse(json.contains("very-secret-password"));
+        assertTrue(json.contains(new FakePasswordCipher().encrypt("very-secret-password")));
+    }
+
+    @Test
+    public void passwordWhichCanNotBeDecryptedIsRejected() {
+        String json = "[{\"id\":\"1\",\"url\":\"https://grafana.example.com\",\"username\":\"admin\",\"password\":\"plain\"}]";
+
+        assertThrows(IllegalArgumentException.class, () -> serializer.deserialize(json));
     }
 }

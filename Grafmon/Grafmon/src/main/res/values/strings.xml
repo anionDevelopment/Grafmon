@@ -20,6 +20,8 @@
     <string name="invalid_server_url">The URL must start with http:// or https:// and contain a host.</string>
     <string name="username_missing">The username must not be empty.</string>
     <string name="password_missing">The password must not be empty.</string>
+    <string name="unencrypted_connection_title">Unencrypted connection</string>
+    <string name="unencrypted_connection_message">The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</string>
 
     <string name="status_checking">The check is running</string>
     <string name="status_ok">The server is reachable and the login works</string>

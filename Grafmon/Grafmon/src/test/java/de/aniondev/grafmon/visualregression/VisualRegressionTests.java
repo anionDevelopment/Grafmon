@@ -7,6 +7,7 @@ import android.app.Application;
 import android.content.Intent;
 import android.os.Looper;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ListView;
 
 import com.github.takahirom.roborazzi.RoborazziContextKt;
@@ -34,7 +35,10 @@ import de.aniondev.grafmon.SettingsActivity;
 import de.aniondev.grafmon.grafana.FakeGrafanaServer;
 import de.aniondev.grafmon.servers.DefaultDashboard;
 import de.aniondev.grafmon.servers.DefaultDashboardRepository;
+import de.aniondev.grafmon.servers.FakePasswordCipher;
 import de.aniondev.grafmon.servers.GrafanaServer;
+import de.aniondev.grafmon.servers.PasswordCipher;
+import de.aniondev.grafmon.servers.PasswordEncryption;
 import de.aniondev.grafmon.servers.ServerRepository;
 
 /**
@@ -59,9 +63,12 @@ public class VisualRegressionTests {
     private ServerRepository serverRepository;
     private FakeGrafanaServer grafana;
     private Executor originalExecutor;
+    private PasswordCipher originalCipher;
 
     @Before
     public void setUp() throws IOException {
+        originalCipher = PasswordEncryption.getCipher();
+        PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
         serverRepository = new ServerRepository(application);
         serverRepository.deleteAll();
@@ -79,6 +86,7 @@ public class VisualRegressionTests {
     @After
     public void tearDown() throws IOException, InterruptedException {
         BackgroundExecution.setExecutor(originalExecutor);
+        PasswordEncryption.setCipher(originalCipher);
         grafana.close();
     }
 
@@ -155,5 +163,19 @@ public class VisualRegressionTests {
         Intent intent = new Intent(application, ServerEditActivity.class).putExtra(ServerEditActivity.EXTRA_SERVER_ID, "1");
 
         capture(Robolectric.buildActivity(ServerEditActivity.class, intent).setup().get(), "server-edit-page-for-existing-server");
+    }
+
+    @Test
+    public void serverEditPageWithWarningAboutUnencryptedConnection() {
+        ServerEditActivity activity = Robolectric.buildActivity(ServerEditActivity.class).setup().get();
+        ((EditText) activity.findViewById(R.id.server_url)).setText("http://192.168.0.10:3000");
+        ((EditText) activity.findViewById(R.id.server_username)).setText("admin");
+        ((EditText) activity.findViewById(R.id.server_password)).setText("secret");
+
+        activity.findViewById(R.id.save_button).performClick();
+
+        // The dialog is a window of its own, so the whole screen (the page and the dialog above it) is captured.
+        shadowOf(Looper.getMainLooper()).idle();
+        RoborazziKt.captureScreenRoboImage("server-edit-page-with-warning-about-unencrypted-connection.png", RoborazziContextKt.provideRoborazziContext().getOptions());
     }
 }

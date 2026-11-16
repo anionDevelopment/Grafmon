@@ -27,7 +27,10 @@ import org.robolectric.shadows.ShadowActivity;
 import de.aniondev.grafmon.grafana.FakeGrafanaServer;
 import de.aniondev.grafmon.servers.DefaultDashboard;
 import de.aniondev.grafmon.servers.DefaultDashboardRepository;
+import de.aniondev.grafmon.servers.FakePasswordCipher;
 import de.aniondev.grafmon.servers.GrafanaServer;
+import de.aniondev.grafmon.servers.PasswordCipher;
+import de.aniondev.grafmon.servers.PasswordEncryption;
 import de.aniondev.grafmon.servers.ServerRepository;
 
 /**
@@ -40,9 +43,12 @@ public class StartActivityTests {
     private Application application;
     private FakeGrafanaServer grafana;
     private Executor originalExecutor;
+    private PasswordCipher originalCipher;
 
     @Before
     public void setUp() throws IOException {
+        originalCipher = PasswordEncryption.getCipher();
+        PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
         new ServerRepository(application).deleteAll();
         new DefaultDashboardRepository(application).delete();
@@ -55,6 +61,7 @@ public class StartActivityTests {
     @After
     public void tearDown() throws IOException, InterruptedException {
         BackgroundExecution.setExecutor(originalExecutor);
+        PasswordEncryption.setCipher(originalCipher);
         grafana.close();
     }
 

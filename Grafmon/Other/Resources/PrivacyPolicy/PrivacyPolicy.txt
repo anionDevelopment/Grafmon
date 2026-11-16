@@ -1,0 +1,14 @@
+Privacy policy of Grafmon
+
+Grafmon shows the dashboards of Grafana-instances which you configure yourself in the app. It does not process any data for any other purpose.
+
+Data which is stored
+The address, the username and the password of every Grafana-instance you configure are stored only on your device, in the private storage of the app. The password is stored encrypted with a key of the Android-keystore of your device. This data is not included in backups of the device.
+
+Data which is transmitted
+Grafmon does not send any data to the developer of the app or to any third party. There is no analytics, no tracking, no advertising and no crash-reporting.
+The only network-connections of the app are the connections to the Grafana-instances you configured yourself: the app logs in there with the username and the password you entered and then shows the dashboards of that instance. What happens with data on such a Grafana-instance is governed by the operator of that instance.
+If the address of a Grafana-instance starts with "http://" instead of "https://", the connection is not encrypted, so the password and the content of the dashboards can be read by others in the same network. Use "https://" whenever possible.
+
+Deleting your data
+Deleting a server in the settings of the app removes its data from your device. Uninstalling the app removes all of its data.
