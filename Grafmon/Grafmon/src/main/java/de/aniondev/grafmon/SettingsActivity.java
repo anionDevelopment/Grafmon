@@ -1,7 +1,5 @@
 package de.aniondev.grafmon;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -13,6 +11,10 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,9 +30,9 @@ import de.aniondev.grafmon.servers.ServerRepository;
 
 /**
  * Lets the user manage the configured grafana-instances and define the default-dashboard, which is shown when the app
- * is started.
+ * is started. It also shows the version of the app.
  */
-public final class SettingsActivity extends Activity {
+public final class SettingsActivity extends AppCompatActivity {
 
     private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
     private final List<GrafanaServer> servers = new ArrayList<>();
@@ -60,6 +62,8 @@ public final class SettingsActivity extends Activity {
             defaultDashboardRepository.delete();
             showDefaultDashboard();
         });
+        TextView versionText = findViewById(R.id.version_text);
+        versionText.setText(getString(R.string.version_name, AppVersion.getVersionName(this)));
     }
 
     @Override
@@ -114,7 +118,7 @@ public final class SettingsActivity extends Activity {
         for (int index = 0; index < servers.size(); index++) {
             serverNames[index] = servers.get(index).toString();
         }
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.choose_server)
                 .setItems(serverNames, (dialog, which) -> loadDashboardsForDefaultDashboard(servers.get(which)))
                 .setNegativeButton(android.R.string.cancel, null)
@@ -151,7 +155,7 @@ public final class SettingsActivity extends Activity {
         for (int index = 0; index < dashboards.size(); index++) {
             dashboardNames[index] = dashboards.get(index).getDisplayName();
         }
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.choose_dashboard)
                 .setItems(dashboardNames, (dialog, which) -> {
                     DashboardSummary dashboard = dashboards.get(which);
@@ -163,7 +167,7 @@ public final class SettingsActivity extends Activity {
     }
 
     private void showError(String message) {
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();

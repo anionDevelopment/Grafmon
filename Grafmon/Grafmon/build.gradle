@@ -75,6 +75,10 @@ version = android.defaultConfig.versionName
 dependencies {
     // Only the annotations (for example @RequiresApi) are used, which are evaluated at compile-time and by lint.
     compileOnly 'androidx.annotation:annotation:1.11.0'
+    // The ui uses Material 3 of "Material Components for Android" (https://github.com/material-components/material-components-android).
+    implementation 'com.google.android.material:material:1.14.0'
+    // AppCompatActivity, which is required by the themes and components of material, is used directly by the pages of the app.
+    implementation 'androidx.appcompat:appcompat:1.8.0'
     testImplementation 'junit:junit:4.13.2'
     // android.jar only contains stubs of org.json which throw when they are used in a jvm-unit-test, so the real
     // implementation is added for the testcases.

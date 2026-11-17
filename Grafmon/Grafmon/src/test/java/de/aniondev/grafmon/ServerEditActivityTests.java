@@ -6,11 +6,12 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
-import android.app.AlertDialog;
+import android.app.Dialog;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Looper;
 import android.widget.EditText;
+import android.widget.TextView;
 
 import org.junit.After;
 import org.junit.Before;
@@ -20,7 +21,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
-import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowDialog;
 
 import de.aniondev.grafmon.servers.FakePasswordCipher;
 import de.aniondev.grafmon.servers.GrafanaServer;
@@ -44,7 +45,7 @@ public class ServerEditActivityTests {
         PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
         new ServerRepository(application).deleteAll();
-        ShadowAlertDialog.reset();
+        ShadowDialog.reset();
     }
 
     @After
@@ -68,7 +69,7 @@ public class ServerEditActivityTests {
         ServerEditActivity activity = saveNewServer("", "https://grafana.example.com");
 
         assertEquals(1, new ServerRepository(application).getAll().size());
-        assertNull(ShadowAlertDialog.getLatestAlertDialog());
+        assertNull(ShadowDialog.getLatestDialog());
         assertTrue(activity.isFinishing());
     }
 
@@ -77,9 +78,10 @@ public class ServerEditActivityTests {
         ServerEditActivity activity = saveNewServer("", "http://grafana.example.com");
 
         assertEquals(1, new ServerRepository(application).getAll().size());
-        AlertDialog warning = ShadowAlertDialog.getLatestAlertDialog();
+        Dialog warning = ShadowDialog.getLatestDialog();
         assertTrue(warning.isShowing());
-        assertEquals(application.getString(R.string.unencrypted_connection_title), shadowOf(warning).getTitle().toString());
+        TextView title = warning.findViewById(androidx.appcompat.R.id.alertTitle);
+        assertEquals(application.getString(R.string.unencrypted_connection_title), title.getText().toString());
         assertFalse(activity.isFinishing());
 
         warning.dismiss();

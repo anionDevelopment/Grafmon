@@ -22,11 +22,17 @@ import de.aniondev.grafmon.servers.PasswordEncryption;
 import de.aniondev.grafmon.servers.ServerRepository;
 
 /**
- * Tests the menu which every page shows.
+ * Tests the version of the app and that it is shown on the settings-page.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 36)
-public class NavigationTests {
+public class AppVersionTests {
+
+    /**
+     * The version of the app in these testcases. It differs from the version of the codeunit, so the testcases verify that
+     * the version is taken from the package of the app.
+     */
+    private static final String VERSION_NAME = "9.8.7";
 
     private Application application;
     private PasswordCipher originalCipher;
@@ -37,7 +43,7 @@ public class NavigationTests {
         PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
         new ServerRepository(application).deleteAll();
-        FixedAppVersion.apply(application);
+        shadowOf(application.getPackageManager()).getInternalMutablePackageInfo(application.getPackageName()).versionName = VERSION_NAME;
     }
 
     @After
@@ -46,17 +52,17 @@ public class NavigationTests {
     }
 
     @Test
-    public void versionOfTheAppIsShownInTheActionBar() {
+    public void versionOfTheAppIsShownOnTheSettingsPage() {
         SettingsActivity activity = Robolectric.buildActivity(SettingsActivity.class).setup().visible().get();
         shadowOf(Looper.getMainLooper()).idle();
 
-        TextView versionText = activity.getWindow().getDecorView().findViewById(R.id.version_text);
+        TextView versionText = activity.findViewById(R.id.version_text);
 
-        assertEquals("v" + FixedAppVersion.VERSION_NAME, versionText.getText().toString());
+        assertEquals("Version " + VERSION_NAME, versionText.getText().toString());
     }
 
     @Test
     public void versionNameIsTheOneOfThePackage() {
-        assertEquals(FixedAppVersion.VERSION_NAME, Navigation.getVersionName(application));
+        assertEquals(VERSION_NAME, AppVersion.getVersionName(application));
     }
 }

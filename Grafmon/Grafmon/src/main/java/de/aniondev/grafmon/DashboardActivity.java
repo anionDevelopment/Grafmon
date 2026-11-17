@@ -1,7 +1,6 @@
 package de.aniondev.grafmon;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -14,6 +13,8 @@ import android.webkit.WebViewClient;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import androidx.annotation.RequiresApi;
 
 /**
@@ -23,7 +24,7 @@ import androidx.annotation.RequiresApi;
  * The back-navigation goes back inside the web-view first and closes this activity only when the web-view has no
  * history any more.
  */
-public final class DashboardActivity extends Activity {
+public final class DashboardActivity extends AppCompatActivity {
 
     public static final String EXTRA_URL = "de.aniondev.grafmon.extra.URL";
     public static final String EXTRA_TITLE = "de.aniondev.grafmon.extra.TITLE";

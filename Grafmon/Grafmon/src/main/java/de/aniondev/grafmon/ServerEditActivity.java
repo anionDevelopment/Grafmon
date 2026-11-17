@@ -1,13 +1,15 @@
 package de.aniondev.grafmon;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import de.aniondev.grafmon.grafana.GrafanaUrls;
 import de.aniondev.grafmon.servers.DefaultDashboard;
@@ -18,7 +20,7 @@ import de.aniondev.grafmon.servers.ServerRepository;
 /**
  * Lets the user add a grafana-instance or edit or delete an existing one.
  */
-public final class ServerEditActivity extends Activity {
+public final class ServerEditActivity extends AppCompatActivity {
 
     /**
      * The identifier of the server which is edited. If it is not given, a new server is added.
@@ -103,7 +105,7 @@ public final class ServerEditActivity extends Activity {
      * when the warning is closed.
      */
     private void showWarningAboutUnencryptedConnection() {
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.unencrypted_connection_title)
                 .setMessage(R.string.unencrypted_connection_message)
                 .setPositiveButton(android.R.string.ok, null)

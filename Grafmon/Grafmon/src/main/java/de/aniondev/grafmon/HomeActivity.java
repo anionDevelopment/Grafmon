@@ -1,7 +1,5 @@
 package de.aniondev.grafmon;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -11,6 +9,10 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ListView;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,7 +29,7 @@ import de.aniondev.grafmon.servers.ServerStatusChecker;
  * there. A click on an instance with a working login shows its dashboards; a click on any other instance shows the
  * error-message of the check.
  */
-public final class HomeActivity extends Activity {
+public final class HomeActivity extends AppCompatActivity {
 
     private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
     private final List<GrafanaServer> servers = new ArrayList<>();
@@ -116,7 +118,7 @@ public final class HomeActivity extends Activity {
     }
 
     private void showError(int titleId, String message) {
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(titleId)
                 .setMessage(message)
                 .setPositiveButton(android.R.string.ok, null)

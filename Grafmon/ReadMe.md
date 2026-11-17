@@ -6,19 +6,24 @@
 
 ## Usage
 
-1. Open "Settings" (menu in the top-right corner) and add one or more grafana-servers, each with an optional label, its address (for example `https://grafana.example.com`), a username and a password. The label is the name of the server in the app: it is shown instead of the address in the lists of the servers and in the title of the page which shows the dashboards of the server. If the label is left empty, the domain of the address (for example `grafana.example.com`) is used as label when the server is saved.
-2. The home-screen ("Home" in the menu, next to which the version of the app is shown) lists all configured servers. The icon of a server states whether it is reachable and whether the login works there:
-   - green check-mark: reachable and the login works. A tap shows the dashboards of the server. On that page "Copy link" in the menu copies the address of the grafana-instance into the clipboard.
+1. Open "Settings" (gear-icon in the menu in the top-right corner) and add one or more grafana-servers, each with an optional label, its address (for example `https://grafana.example.com`), a username and a password. The label is the name of the server in the app: it is shown instead of the address in the lists of the servers and in the title of the page which shows the dashboards of the server. If the label is left empty, the domain of the address (for example `grafana.example.com`) is used as label when the server is saved.
+2. The home-screen (house-icon in the menu) lists all configured servers. The icon of a server states whether it is reachable and whether the login works there:
+   - green check-mark: reachable and the login works. A tap shows the dashboards of the server. On that page the copy-icon ("Copy link") in the menu copies the address of the grafana-instance into the clipboard.
    - yellow warning: reachable, but the login does not work. A tap shows the error-message.
    - red cross: not reachable. A tap shows the error-message.
 3. A tap on a dashboard shows it (the grafana-website in kiosk-mode). The app logs in itself and hands the session over to the web-view, so the login-page of grafana is not shown.
 4. Optionally choose a default dashboard in the settings. When the app is started, it is shown directly if its server is reachable, the login works and the dashboard exists; otherwise the home-screen is shown.
+5. The settings also show the version of the app.
 
 The passwords are stored encrypted with a key of the android-keystore (AES-GCM), in the private storage of the app which is excluded from backups. Servers which were stored by version 1.0.0 (with unencrypted passwords) are converted automatically when the app is started.
 
 If the URL of a server starts with `http://`, a warning is shown after saving it, because the password and the content of the dashboards are then transmitted unencrypted.
 
 The app logs in the same way the login-page of grafana does (`POST /login`), so it only works with users which can log in with a username and a password (not with users which only log in via OAuth or LDAP-proxies).
+
+## User interface
+
+The ui uses Material 3 of the library [Material Components for Android](https://github.com/material-components/material-components-android) (theme `Theme.Grafmon` in `Grafmon/src/main/res/values/themes.xml`), so the pages are `AppCompatActivity`s and dialogs are created with `MaterialAlertDialogBuilder`. The icons in the menu (`Grafmon/src/main/res/drawable/ic_home.xml`, `ic_settings.xml` and `ic_content_copy.xml`) are taken unchanged from [Material Symbols](https://github.com/google/material-design-icons) (Apache License 2.0); the commit they are taken from is noted in each file.
 
 ## Structure
 
@@ -59,6 +64,7 @@ At the end of the build `Other/OnBuildingFinished.py` collects everything which 
 `Grafmon/src/test/java/de/aniondev/grafmon/visualregression/VisualRegressionTests.java` captures screenshots of the pages of the app with [roborazzi](https://github.com/takahirom/roborazzi) (rendered by robolectric, so no emulator is required). The baseline-images are located in `Other/Resources/VisualRegressionBaselines` and belong to the repository.
 
 - `Other/QualityCheck/RunTestcases.py` compares the screenshots with the baselines (`gradlew verifyRoborazziDebug`). If a comparison fails, the actual images and the comparison-images are stored in `Other/Artifacts/VisualRegressionTestFailures`.
+- The version of the app on the settings-page is always the version of the codeunit, so it changes with every new version. Therefore its area is not compared (`IgnoredAreas` and `IgnoredAreasImageComparator` in the same folder): in the baselines it is filled with magenta, which marks an area that is not compared.
 - If the appearance of the app was changed intentionally, regenerate the baselines with `task uvrb` in the repository-root (or `Other/QualityCheck/UpdateVisualRegressionBaselines.py`), review the changed images and commit them together with the change.
 
 Like all gradle-tasks, the visual-regression-tests run on the android-task-runner, both locally and in the build-pipeline. Therefore the screenshots are always rendered in the same environment and the baselines are reproducible.

@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- "Copy link" is shown as icon of Material Symbols left of "Home" and "Settings" (orderInCategory: see menu/navigation.xml).
+     Its title is still used as content-description and tooltip of the icon. It is always shown in the action-bar for the
+     same reason as the items in menu/navigation.xml. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AlwaysShowAction">
     <item
         android:id="@+id/action_copy_link"
-        android:showAsAction="ifRoom"
-        android:title="@string/copy_link" />
+        android:icon="@drawable/ic_content_copy"
+        android:orderInCategory="200"
+        android:title="@string/copy_link"
+        app:showAsAction="always" />
 </menu>

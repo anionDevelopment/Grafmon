@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Shows the version of the app. Its text is set by Navigation.createMenu. -->
-    <item
-        android:id="@+id/action_version"
-        android:actionLayout="@layout/menu_item_version"
-        android:showAsAction="always"
-        android:title="@string/version" />
+<!-- "Home" and "Settings" are shown as icons of Material Symbols. Their titles are still used as content-description and
+     tooltip of the icons. They are always shown in the action-bar (not "ifRoom"), because the action-bar of a narrow
+     screen (360dp) has room for only a few items, so "Home" or "Settings" would otherwise be moved into the
+     overflow-menu on pages which add their own items.
+     orderInCategory defines the order of the items in the action-bar, including the items of the pages which add their own
+     items (for example menu/dashboards.xml): items of a page come first (200), "Home" and "Settings" come last (300 and 400). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AlwaysShowAction">
     <item
         android:id="@+id/action_home"
-        android:showAsAction="ifRoom"
-        android:title="@string/home" />
+        android:icon="@drawable/ic_home"
+        android:orderInCategory="300"
+        android:title="@string/home"
+        app:showAsAction="always" />
     <item
         android:id="@+id/action_settings"
-        android:showAsAction="ifRoom"
-        android:title="@string/settings" />
+        android:icon="@drawable/ic_settings"
+        android:orderInCategory="400"
+        android:title="@string/settings"
+        app:showAsAction="always" />
 </menu>
