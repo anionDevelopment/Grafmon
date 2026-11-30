@@ -46,6 +46,13 @@ android {
         }
     }
 
+    // The android-gradle-plugin would otherwise add an encrypted block with the list of the dependencies (only readable by
+    // Google) into the apk and the app-bundle. F-Droid does not accept apks which contain this block.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

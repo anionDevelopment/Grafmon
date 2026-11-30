@@ -15,7 +15,7 @@
 4. Optionally choose a default dashboard in the settings. When the app is started, it is shown directly if its server is reachable, the login works and the dashboard exists; otherwise the home-screen is shown.
 5. The settings also show the version of the app.
 
-The passwords are stored encrypted with a key of the android-keystore (AES-GCM), in the private storage of the app which is excluded from backups. Servers which were stored by version 1.0.0 (with unencrypted passwords) are converted automatically when the app is started.
+The passwords are stored encrypted with a key of the android-keystore (AES-GCM), in the private storage of the app which is excluded from backups.
 
 If the URL of a server starts with `http://`, a warning is shown after saving it, because the password and the content of the dashboards are then transmitted unencrypted.
 
