@@ -59,6 +59,15 @@ At the end of the build `Other/OnBuildingFinished.py` collects everything which 
 - `playstore-screenshot-*.png`: the screenshots (1080x1920). They are visual-regression-tests (`Grafmon/src/test/java/de/aniondev/grafmon/visualregression/PlayStoreScreenshots.java`), so they are verified in every build and are regenerated together with all other baselines.
 - `PrivacyPolicy.txt`: the privacy policy, whose source is `Other/Resources/PrivacyPolicy/PrivacyPolicy.txt`. Google Play requires it as a publicly reachable url.
 
+## F-Droid
+
+F-Droid builds the app itself out of the tagged commit of a release and reads its store-listing from the fastlane-metadata in `fastlane/metadata/android/en-US` in the repository-root. This folder is located outside of the codeunit, because F-Droid only reads it from there (and not from the folder of the gradle-project).
+
+- `title.txt`, `short_description.txt` (at most 80 characters) and `full_description.txt`: maintained by hand.
+- `images`: synchronized by `Other/OnBuildingFinished.py` in every build out of the same graphics and screenshots which are used for Google Play (see "Google Play"), so it must not be changed by hand. The result belongs to the repository, because F-Droid reads it from the tagged commit.
+
+The apk which F-Droid builds must not contain the encrypted dependency-metadata of the android-gradle-plugin, therefore `Grafmon/build.gradle` disables it in its `dependenciesInfo`-block.
+
 ## Visual-regression-tests
 
 `Grafmon/src/test/java/de/aniondev/grafmon/visualregression/VisualRegressionTests.java` captures screenshots of the pages of the app with [roborazzi](https://github.com/takahirom/roborazzi) (rendered by robolectric, so no emulator is required). The baseline-images are located in `Other/Resources/VisualRegressionBaselines` and belong to the repository.
