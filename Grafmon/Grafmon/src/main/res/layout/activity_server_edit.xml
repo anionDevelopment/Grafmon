@@ -14,6 +14,20 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="@string/server_label" />
+
+        <EditText
+            android:id="@+id/server_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/server_label_hint"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="@string/server_url" />
 
         <EditText
@@ -58,18 +72,18 @@
             android:layout_marginTop="16dp"
             android:gravity="end"
             android:orientation="horizontal"
-            style="?android:attr/buttonBarStyle">
+            style="?attr/buttonBarStyle">
 
             <Button
                 android:id="@+id/delete_button"
-                style="?android:attr/buttonBarButtonStyle"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/delete" />
 
             <Button
                 android:id="@+id/save_button"
-                style="?android:attr/buttonBarButtonStyle"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/save" />

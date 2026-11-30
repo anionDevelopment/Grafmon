@@ -1,9 +1,10 @@
 package de.aniondev.grafmon;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import de.aniondev.grafmon.servers.DefaultDashboard;
 import de.aniondev.grafmon.servers.DefaultDashboardRepository;
@@ -16,7 +17,7 @@ import de.aniondev.grafmon.servers.ServerRepository;
  * The page which is shown when the app is started. It shows the default-dashboard if one is defined and it can be
  * shown (its grafana-instance is reachable, the login works and the dashboard exists), otherwise the home-screen.
  */
-public final class StartActivity extends Activity {
+public final class StartActivity extends AppCompatActivity {
 
     private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
 

@@ -8,18 +8,40 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Stores the configured grafana-instances in the private shared-preferences of the app.
+ * Stores the configured grafana-instances in the private shared-preferences of the app. The passwords are stored
+ * encrypted with the cipher of {@link PasswordEncryption}.
  */
 public final class ServerRepository {
 
     private static final String PREFERENCES_NAME = "grafmon_servers";
-    private static final String KEY_SERVERS = "servers";
+    private static final String KEY_SERVERS = "servers_with_encrypted_passwords";
+    /**
+     * The key under which version 1.0.0 of the app stored the servers with unencrypted passwords.
+     */
+    private static final String KEY_SERVERS_WITH_UNENCRYPTED_PASSWORDS = "servers";
 
     private final SharedPreferences preferences;
-    private final GrafanaServerListSerializer serializer = new GrafanaServerListSerializer();
+    private final GrafanaServerListSerializer serializer = new GrafanaServerListSerializer(PasswordEncryption.getCipher());
 
     public ServerRepository(Context context) {
         preferences = context.getApplicationContext().getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        migrateServersWithUnencryptedPasswords();
+    }
+
+    /**
+     * Converts the servers which were stored with unencrypted passwords by version 1.0.0 of the app into the current
+     * format, so that the servers of an updated installation remain and their passwords do not remain unencrypted.
+     */
+    private void migrateServersWithUnencryptedPasswords() {
+        if (!preferences.contains(KEY_SERVERS_WITH_UNENCRYPTED_PASSWORDS)) {
+            return;
+        }
+        GrafanaServerListSerializer unencryptedSerializer = new GrafanaServerListSerializer(new UnencryptedPasswords());
+        List<GrafanaServer> servers = unencryptedSerializer.deserialize(preferences.getString(KEY_SERVERS_WITH_UNENCRYPTED_PASSWORDS, "[]"));
+        preferences.edit()
+                .putString(KEY_SERVERS, serializer.serialize(servers))
+                .remove(KEY_SERVERS_WITH_UNENCRYPTED_PASSWORDS)
+                .apply();
     }
 
     /**
@@ -84,5 +106,22 @@ public final class ServerRepository {
 
     private void store(List<GrafanaServer> servers) {
         preferences.edit().putString(KEY_SERVERS, serializer.serialize(servers)).apply();
+    }
+
+    /**
+     * Reads the passwords of the format of version 1.0.0, in which they were stored unencrypted. It is only used to
+     * read that format, never to store anything.
+     */
+    private static final class UnencryptedPasswords implements PasswordCipher {
+
+        @Override
+        public String encrypt(String password) {
+            throw new UnsupportedOperationException("Passwords must not be stored unencrypted.");
+        }
+
+        @Override
+        public String decrypt(String encryptedPassword) {
+            return encryptedPassword;
+        }
     }
 }

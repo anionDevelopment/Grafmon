@@ -32,6 +32,15 @@ public final class GrafanaUrls {
         }
     }
 
+    /**
+     * @return Whether the connection to the grafana-instance with the given address is unencrypted (http instead of
+     * https), so that the password and the content of the dashboards can be read by others in the network.
+     * @throws IllegalArgumentException if the given address is not a valid http- or https-address.
+     */
+    public static boolean usesUnencryptedConnection(String serverUrl) {
+        return parseServerUrl(serverUrl).getScheme().equalsIgnoreCase("http");
+    }
+
     private static URI parseServerUrl(String serverUrl) {
         String trimmed = serverUrl.trim();
         while (trimmed.endsWith("/")) {
@@ -54,6 +63,13 @@ public final class GrafanaUrls {
             throw new IllegalArgumentException("The address \"" + serverUrl + "\" must not contain a query or a fragment.");
         }
         return result;
+    }
+
+    /**
+     * @return The host of the address of the grafana-instance, for example "grafana.example.com".
+     */
+    public String getHost() {
+        return serverUrl.getHost();
     }
 
     /**

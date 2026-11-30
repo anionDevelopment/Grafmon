@@ -34,7 +34,7 @@ final class ServerStatusAdapter extends ArrayAdapter<GrafanaServer> {
         ImageView indicator = view.findViewById(R.id.status_indicator);
         indicator.setImageResource(getIcon(status.getState()));
         indicator.setContentDescription(getContext().getString(getDescription(status.getState())));
-        ((TextView) view.findViewById(R.id.server_url)).setText(server.getUrl());
+        ((TextView) view.findViewById(R.id.server_label)).setText(server.getLabel());
         ((TextView) view.findViewById(R.id.server_username)).setText(server.getUsername());
         return view;
     }

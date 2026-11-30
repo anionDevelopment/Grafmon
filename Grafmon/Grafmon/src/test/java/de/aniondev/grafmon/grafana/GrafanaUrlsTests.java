@@ -56,4 +56,20 @@ public class GrafanaUrlsTests {
     public void constructorRejectsInvalidServerUrl() {
         assertThrows(IllegalArgumentException.class, () -> new GrafanaUrls("not a url"));
     }
+
+    @Test
+    public void httpIsAnUnencryptedConnection() {
+        assertTrue(GrafanaUrls.usesUnencryptedConnection("http://192.168.0.10:3000"));
+        assertTrue(GrafanaUrls.usesUnencryptedConnection("HTTP://grafana.example.com"));
+    }
+
+    @Test
+    public void httpsIsAnEncryptedConnection() {
+        assertFalse(GrafanaUrls.usesUnencryptedConnection("https://grafana.example.com"));
+    }
+
+    @Test
+    public void invalidUrlIsRejectedWhenCheckingTheEncryption() {
+        assertThrows(IllegalArgumentException.class, () -> GrafanaUrls.usesUnencryptedConnection("ftp://grafana.example.com"));
+    }
 }

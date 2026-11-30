@@ -9,8 +9,8 @@ import android.webkit.CookieManager;
 import de.aniondev.grafmon.servers.OpenableDashboard;
 
 /**
- * Contains the navigation between the pages of the app, including the menu ("Home" and "Settings") which every page
- * shows.
+ * Contains the navigation between the pages of the app, including the menu (the icons "Home" and "Settings")
+ * which every page shows.
  */
 public final class Navigation {
 

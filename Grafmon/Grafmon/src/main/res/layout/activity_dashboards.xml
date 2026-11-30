@@ -17,6 +17,6 @@
         android:layout_gravity="center"
         android:gravity="center"
         android:padding="24dp"
-        android:textAppearance="?android:attr/textAppearanceMedium" />
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
 
 </FrameLayout>

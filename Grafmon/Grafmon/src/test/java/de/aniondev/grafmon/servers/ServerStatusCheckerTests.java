@@ -28,7 +28,7 @@ public class ServerStatusCheckerTests {
 
     @Test
     public void workingLogin() {
-        ServerStatus status = checker.check(new GrafanaServer("1", grafana.getUrl(), "admin", "secret"));
+        ServerStatus status = checker.check(new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", "secret"));
 
         assertEquals(ServerStatus.State.OK, status.getState());
         assertEquals("", status.getMessage());
@@ -36,7 +36,7 @@ public class ServerStatusCheckerTests {
 
     @Test
     public void wrongPassword() {
-        ServerStatus status = checker.check(new GrafanaServer("1", grafana.getUrl(), "admin", "wrong"));
+        ServerStatus status = checker.check(new GrafanaServer("1", "Grafana", grafana.getUrl(), "admin", "wrong"));
 
         assertEquals(ServerStatus.State.LOGIN_FAILED, status.getState());
         assertTrue(status.getMessage().contains("Invalid username or password"));
@@ -47,7 +47,7 @@ public class ServerStatusCheckerTests {
         String url = grafana.getUrl();
         grafana.close();
 
-        ServerStatus status = checker.check(new GrafanaServer("1", url, "admin", "secret"));
+        ServerStatus status = checker.check(new GrafanaServer("1", "Grafana", url, "admin", "secret"));
 
         assertEquals(ServerStatus.State.UNREACHABLE, status.getState());
         assertTrue(status.getMessage().startsWith("The server is not reachable"));
@@ -55,7 +55,7 @@ public class ServerStatusCheckerTests {
 
     @Test
     public void invalidUrl() {
-        ServerStatus status = checker.check(new GrafanaServer("1", "grafana.example.com", "admin", "secret"));
+        ServerStatus status = checker.check(new GrafanaServer("1", "Grafana", "grafana.example.com", "admin", "secret"));
 
         assertEquals(ServerStatus.State.UNREACHABLE, status.getState());
         assertTrue(status.getMessage().contains("is not valid"));

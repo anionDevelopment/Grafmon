@@ -32,6 +32,16 @@ tasks:
       - baseupdatedependencies
       - bud
 
+  UpdatePictures:
+    desc: "Update: Pictures"
+    silent: true
+    dir: "./Grafmon/Other/Resources/PictureGenerationScripts"
+    cmds:
+      - "python GenerateAllPictures.py {{.CLI_ARGS}}"
+    aliases:
+      - updatepictures
+      - up
+
   UpdateVisualRegressionBaselines:
     desc: "Update: Visual-regression-baselines"
     silent: true

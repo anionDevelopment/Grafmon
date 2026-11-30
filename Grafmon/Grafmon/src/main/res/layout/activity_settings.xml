@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/default_dashboard"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textAppearance="?attr/textAppearanceTitleLarge" />
 
     <TextView
         android:id="@+id/default_dashboard_text"
@@ -29,18 +29,18 @@
         android:layout_height="wrap_content"
         android:gravity="end"
         android:orientation="horizontal"
-        style="?android:attr/buttonBarStyle">
+        style="?attr/buttonBarStyle">
 
         <Button
             android:id="@+id/remove_default_dashboard_button"
-            style="?android:attr/buttonBarButtonStyle"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/remove" />
 
         <Button
             android:id="@+id/choose_default_dashboard_button"
-            style="?android:attr/buttonBarButtonStyle"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/choose" />
@@ -51,7 +51,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="@string/grafana_servers"
-        android:textAppearance="?android:attr/textAppearanceLarge" />
+        android:textAppearance="?attr/textAppearanceTitleLarge" />
 
     <ListView
         android:id="@+id/server_list"
@@ -73,6 +73,16 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:text="@string/add_server" />
+
+    <!-- The width is match_parent (and not wrap_content), so the area of the version does not depend on its length. The
+         visual-regression-tests do not compare this area, because the version changes with every new version. -->
+    <TextView
+        android:id="@+id/version_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
 </LinearLayout>
 

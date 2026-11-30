@@ -1,6 +1,5 @@
 package de.aniondev.grafmon;
 
-import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.os.Bundle;
@@ -13,6 +12,8 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ import de.aniondev.grafmon.servers.ServerRepository;
 /**
  * Shows the dashboards of one configured grafana-instance.
  */
-public final class DashboardsActivity extends Activity {
+public final class DashboardsActivity extends AppCompatActivity {
 
     public static final String EXTRA_SERVER_ID = "de.aniondev.grafmon.extra.SERVER_ID";
 
@@ -58,7 +59,7 @@ public final class DashboardsActivity extends Activity {
             Navigation.showHomeScreen(this);
             return;
         }
-        setTitle(server.getUrl());
+        setTitle(server.getLabel());
         loadDashboards(server);
     }
 

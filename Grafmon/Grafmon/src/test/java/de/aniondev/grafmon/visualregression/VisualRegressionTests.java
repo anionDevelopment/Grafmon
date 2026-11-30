@@ -4,15 +4,16 @@ import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
 import android.app.Application;
+import android.graphics.Rect;
 import android.content.Intent;
 import android.os.Looper;
-import android.view.View;
+import android.widget.EditText;
 import android.widget.ListView;
 
-import com.github.takahirom.roborazzi.RoborazziContextKt;
 import com.github.takahirom.roborazzi.RoborazziKt;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.Executor;
 
 import org.junit.After;
@@ -34,7 +35,10 @@ import de.aniondev.grafmon.SettingsActivity;
 import de.aniondev.grafmon.grafana.FakeGrafanaServer;
 import de.aniondev.grafmon.servers.DefaultDashboard;
 import de.aniondev.grafmon.servers.DefaultDashboardRepository;
+import de.aniondev.grafmon.servers.FakePasswordCipher;
 import de.aniondev.grafmon.servers.GrafanaServer;
+import de.aniondev.grafmon.servers.PasswordCipher;
+import de.aniondev.grafmon.servers.PasswordEncryption;
 import de.aniondev.grafmon.servers.ServerRepository;
 
 /**
@@ -46,6 +50,9 @@ import de.aniondev.grafmon.servers.ServerRepository;
  * The grafana-instance is simulated by a {@link FakeGrafanaServer} on a fixed port, because its address is shown on the
  * pages and therefore has to be the same in every run. The requests are executed immediately instead of in the
  * background, so the pages show their final state when they are captured.
+ * <p>
+ * The version of the app on the settings-page is the version of the codeunit, so it changes with every new version. Its
+ * area is therefore filled with magenta and not compared (see {@link IgnoredAreas}).
  */
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -59,9 +66,12 @@ public class VisualRegressionTests {
     private ServerRepository serverRepository;
     private FakeGrafanaServer grafana;
     private Executor originalExecutor;
+    private PasswordCipher originalCipher;
 
     @Before
     public void setUp() throws IOException {
+        originalCipher = PasswordEncryption.getCipher();
+        PasswordEncryption.setCipher(new FakePasswordCipher());
         application = RuntimeEnvironment.getApplication();
         serverRepository = new ServerRepository(application);
         serverRepository.deleteAll();
@@ -79,22 +89,38 @@ public class VisualRegressionTests {
     @After
     public void tearDown() throws IOException, InterruptedException {
         BackgroundExecution.setExecutor(originalExecutor);
+        PasswordEncryption.setCipher(originalCipher);
         grafana.close();
     }
 
     private void addServers() {
-        serverRepository.save(new GrafanaServer("1", grafana.getUrl(), "admin", "secret"));
-        serverRepository.save(new GrafanaServer("2", grafana.getUrl(), "viewer", "wrong-password"));
-        serverRepository.save(new GrafanaServer("3", URL_OF_UNREACHABLE_SERVER, "admin", "secret"));
+        serverRepository.save(new GrafanaServer("1", "Production", grafana.getUrl(), "admin", "secret"));
+        serverRepository.save(new GrafanaServer("2", GrafanaServer.getDefaultLabel(grafana.getUrl()), grafana.getUrl(), "viewer", "wrong-password"));
+        serverRepository.save(new GrafanaServer("3", "Staging", URL_OF_UNREACHABLE_SERVER, "admin", "secret"));
     }
 
-    private static void capture(View view, String name) {
-        shadowOf(Looper.getMainLooper()).idle();
-        RoborazziKt.captureRoboImage(view, name + ".png", RoborazziContextKt.provideRoborazziContext().getOptions());
-    }
-
+    /**
+     * Captures the given page (without windows above it, for example dialogs).
+     */
     private static void capture(Activity activity, String name) {
-        capture(activity.getWindow().getDecorView(), name);
+        shadowOf(Looper.getMainLooper()).idle();
+        List<Rect> ignoredAreas = markIgnoredAreas(activity);
+        RoborazziKt.captureRoboImage(activity.getWindow().getDecorView(), name + ".png", IgnoredAreas.createOptionsWhichIgnore(ignoredAreas));
+    }
+
+    /**
+     * Captures the whole screen, so the given page and the windows above it (for example a dialog, which is a window of its own).
+     */
+    private static void captureScreen(Activity activity, String name) {
+        shadowOf(Looper.getMainLooper()).idle();
+        List<Rect> ignoredAreas = markIgnoredAreas(activity);
+        RoborazziKt.captureScreenRoboImage(name + ".png", IgnoredAreas.createOptionsWhichIgnore(ignoredAreas));
+    }
+
+    private static List<Rect> markIgnoredAreas(Activity activity) {
+        List<Rect> result = IgnoredAreas.of(activity);
+        IgnoredAreas.mark(activity, result);
+        return result;
     }
 
     @Test
@@ -118,9 +144,7 @@ public class VisualRegressionTests {
 
         serverList.performItemClick(serverList.getChildAt(1), 1, 1);
 
-        // The dialog is a window of its own, so the whole screen (the page and the dialog above it) is captured.
-        shadowOf(Looper.getMainLooper()).idle();
-        RoborazziKt.captureScreenRoboImage("home-screen-with-error-of-login.png", RoborazziContextKt.provideRoborazziContext().getOptions());
+        captureScreen(activity, "home-screen-with-error-of-login");
     }
 
     @Test
@@ -155,5 +179,17 @@ public class VisualRegressionTests {
         Intent intent = new Intent(application, ServerEditActivity.class).putExtra(ServerEditActivity.EXTRA_SERVER_ID, "1");
 
         capture(Robolectric.buildActivity(ServerEditActivity.class, intent).setup().get(), "server-edit-page-for-existing-server");
+    }
+
+    @Test
+    public void serverEditPageWithWarningAboutUnencryptedConnection() {
+        ServerEditActivity activity = Robolectric.buildActivity(ServerEditActivity.class).setup().get();
+        ((EditText) activity.findViewById(R.id.server_url)).setText("http://192.168.0.10:3000");
+        ((EditText) activity.findViewById(R.id.server_username)).setText("admin");
+        ((EditText) activity.findViewById(R.id.server_password)).setText("secret");
+
+        activity.findViewById(R.id.save_button).performClick();
+
+        captureScreen(activity, "server-edit-page-with-warning-about-unencrypted-connection");
     }
 }
