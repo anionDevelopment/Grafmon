@@ -68,6 +68,12 @@ F-Droid builds the app itself out of the tagged commit of a release and reads it
 
 The apk which F-Droid builds must not contain the encrypted dependency-metadata of the android-gradle-plugin, therefore `Grafmon/build.gradle` disables it in its `dependenciesInfo`-block.
 
+The build is reproducible, so F-Droid can verify that its own build of a release is identical to the apk of `Other/Artifacts/BuildResult_APK` and publish the apk signed by the developer: the apk is the one `gradlew assembleRelease` builds (which is also what F-Droid builds), and the gradle-version, the java-version and the versions of the plugins and dependencies are pinned by the repository (see "Java-version"). The recipe of F-Droid has to use the same java-version.
+
+## Java-version
+
+The app is built with java 21. ScriptCollection requires every android-app to state its java-version (17, 21 or 25) and has no default for it; it is stated in `Grafmon/gradle/gradle-daemon-jvm.properties` (`toolchainVersion=21`). Gradle itself reads this file as well, and ScriptCollection runs every gradle-task on the android-task-runner with `JAVA_HOME` set to the JDK of that version. The sourcecode is compiled for java 21 too (`compileOptions` in `Grafmon/build.gradle`).
+
 ## Visual-regression-tests
 
 `Grafmon/src/test/java/de/aniondev/grafmon/visualregression/VisualRegressionTests.java` captures screenshots of the pages of the app with [roborazzi](https://github.com/takahirom/roborazzi) (rendered by robolectric, so no emulator is required). The baseline-images are located in `Other/Resources/VisualRegressionBaselines` and belong to the repository.
