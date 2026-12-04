@@ -15,8 +15,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // versionCode and versionName are set by the build (see Other/CommonTasks.py) out of the version of the codeunit.
-        versionCode = 1000002
-        versionName = "1.0.2"
+        versionCode = 1000003
+        versionName = "1.0.3"
     }
 
     // A productive build is signed with the upload-key for Google Play: ScriptCollection gives it to the gradle-run on the
@@ -53,9 +53,11 @@ android {
         includeInBundle = false
     }
 
+    // The app is built with java 21: the JDK is selected by "gradle/gradle-daemon-jvm.properties" (which ScriptCollection
+    // requires, see TFCPS_AndroidBuildTools in ScriptCollection), and the sourcecode is compiled for java 21 as well.
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     testOptions {
