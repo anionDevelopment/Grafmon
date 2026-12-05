@@ -15,8 +15,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // versionCode and versionName are set by the build (see Other/CommonTasks.py) out of the version of the codeunit.
-        versionCode = 1000005
-        versionName = "1.0.5"
+        versionCode = 1000006
+        versionName = "1.0.6"
     }
 
     // A productive build is signed with the upload-key for Google Play: ScriptCollection gives it to the gradle-run on the
