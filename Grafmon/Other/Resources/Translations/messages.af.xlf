@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="af">
+  <file id="android" original="src/main/res/values">
+    <unit id="string.home">
+      <segment state="translated">
+        <source>Home</source>
+        <target>Tuis</target>
+      </segment>
+    </unit>
+    <unit id="string.settings">
+      <segment state="translated">
+        <source>Settings</source>
+        <target>Instellings</target>
+      </segment>
+    </unit>
+    <unit id="string.version_name">
+      <segment state="translated">
+        <source>Version %1$s</source>
+        <target>Weergawe %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.save">
+      <segment state="translated">
+        <source>Save</source>
+        <target>Stoor</target>
+      </segment>
+    </unit>
+    <unit id="string.delete">
+      <segment state="translated">
+        <source>Delete</source>
+        <target>Skrap</target>
+      </segment>
+    </unit>
+    <unit id="string.choose">
+      <segment state="translated">
+        <source>Choose</source>
+        <target>Kies</target>
+      </segment>
+    </unit>
+    <unit id="string.remove">
+      <segment state="translated">
+        <source>Remove</source>
+        <target>Verwyder</target>
+      </segment>
+    </unit>
+    <unit id="string.grafana_servers">
+      <segment state="translated">
+        <source>Grafana-servers</source>
+        <target>Grafana-bedieners</target>
+      </segment>
+    </unit>
+    <unit id="string.no_servers">
+      <segment state="translated">
+        <source>No grafana-server is configured. Add one in the settings.</source>
+        <target>Geen Grafana-bediener is opgestel nie. Voeg een in die instellings by.</target>
+      </segment>
+    </unit>
+    <unit id="string.add_server">
+      <segment state="translated">
+        <source>Add server</source>
+        <target>Voeg bediener by</target>
+      </segment>
+    </unit>
+    <unit id="string.edit_server">
+      <segment state="translated">
+        <source>Edit server</source>
+        <target>Wysig bediener</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label">
+      <segment state="translated">
+        <source>Label (optional)</source>
+        <target>Etiket (opsioneel)</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label_hint">
+      <segment state="translated">
+        <source>If empty, the domain of the URL is used</source>
+        <target>Indien leeg, word die domein van die URL gebruik</target>
+      </segment>
+    </unit>
+    <unit id="string.server_url">
+      <segment state="translated">
+        <source>URL of the grafana-instance</source>
+        <target>URL van die Grafana-instansie</target>
+      </segment>
+    </unit>
+    <unit id="string.username">
+      <segment state="translated">
+        <source>Username</source>
+        <target>Gebruikersnaam</target>
+      </segment>
+    </unit>
+    <unit id="string.password">
+      <segment state="translated">
+        <source>Password</source>
+        <target>Wagwoord</target>
+      </segment>
+    </unit>
+    <unit id="string.invalid_server_url">
+      <segment state="translated">
+        <source>The URL must start with http:// or https:// and contain a host.</source>
+        <target>Die URL moet met http:// of https:// begin en 'n gasheer bevat.</target>
+      </segment>
+    </unit>
+    <unit id="string.username_missing">
+      <segment state="translated">
+        <source>The username must not be empty.</source>
+        <target>Die gebruikersnaam mag nie leeg wees nie.</target>
+      </segment>
+    </unit>
+    <unit id="string.password_missing">
+      <segment state="translated">
+        <source>The password must not be empty.</source>
+        <target>Die wagwoord mag nie leeg wees nie.</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_title">
+      <segment state="translated">
+        <source>Unencrypted connection</source>
+        <target>Onversleutelde verbinding</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_message">
+      <segment state="translated">
+        <source>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</source>
+        <target>Die bediener is gestoor. Sy URL begin met http://, dus is die verbinding nie versleutel nie: die wagwoord en die inhoud van die dashboards kan deur ander in dieselfde netwerk gelees word. Dit word sterk aanbeveel om eerder https:// te gebruik.</target>
+      </segment>
+    </unit>
+    <unit id="string.status_checking">
+      <segment state="translated">
+        <source>The check is running</source>
+        <target>Die kontrole loop tans</target>
+      </segment>
+    </unit>
+    <unit id="string.status_ok">
+      <segment state="translated">
+        <source>The server is reachable and the login works</source>
+        <target>Die bediener is bereikbaar en die aanmelding werk</target>
+      </segment>
+    </unit>
+    <unit id="string.status_login_failed">
+      <segment state="translated">
+        <source>The login does not work</source>
+        <target>Die aanmelding werk nie</target>
+      </segment>
+    </unit>
+    <unit id="string.status_unreachable">
+      <segment state="translated">
+        <source>The server is not reachable</source>
+        <target>Die bediener is nie bereikbaar nie</target>
+      </segment>
+    </unit>
+    <unit id="string.login_failed_title">
+      <segment state="translated">
+        <source>Login does not work</source>
+        <target>Aanmelding werk nie</target>
+      </segment>
+    </unit>
+    <unit id="string.server_unreachable_title">
+      <segment state="translated">
+        <source>Server not reachable</source>
+        <target>Bediener nie bereikbaar nie</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards">
+      <segment state="translated">
+        <source>Loading dashboards…</source>
+        <target>Laai tans dashboards …</target>
+      </segment>
+    </unit>
+    <unit id="string.no_dashboards">
+      <segment state="translated">
+        <source>No dashboards found.</source>
+        <target>Geen dashboards gevind nie.</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards_failed">
+      <segment state="translated">
+        <source>Loading the dashboards failed: %1$s</source>
+        <target>Die laai van die dashboards het misluk: %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.copy_link">
+      <segment state="translated">
+        <source>Copy link</source>
+        <target>Kopieer skakel</target>
+      </segment>
+    </unit>
+    <unit id="string.link_to_grafana">
+      <segment state="translated">
+        <source>Link to grafana</source>
+        <target>Skakel na Grafana</target>
+      </segment>
+    </unit>
+    <unit id="string.link_copied">
+      <segment state="translated">
+        <source>Copied %1$s</source>
+        <target>%1$s gekopieer</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard">
+      <segment state="translated">
+        <source>Default dashboard</source>
+        <target>Verstekdashboard</target>
+      </segment>
+    </unit>
+    <unit id="string.no_default_dashboard">
+      <segment state="translated">
+        <source>No default dashboard set.</source>
+        <target>Geen verstekdashboard gestel nie.</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_description">
+      <segment state="translated">
+        <source>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</source>
+        <target>%1$s op %2$s word op die tuisskerm gewys (indien dit bereikbaar is en die aanmelding werk).</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_default_dashboard">
+      <segment state="translated">
+        <source>Loading default dashboard…</source>
+        <target>Laai tans verstekdashboard …</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_not_shown">
+      <segment state="translated">
+        <source>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</source>
+        <target>Die verstekdashboard %1$s op %2$s kan nie gewys word nie. Die bedienerlys dui aan of die bediener bereikbaar is en die aanmelding werk.</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_server">
+      <segment state="translated">
+        <source>Choose server</source>
+        <target>Kies bediener</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_dashboard">
+      <segment state="translated">
+        <source>Choose dashboard</source>
+        <target>Kies dashboard</target>
+      </segment>
+    </unit>
+    <unit id="string.language">
+      <segment state="translated">
+        <source>Language</source>
+        <target>Taal</target>
+      </segment>
+    </unit>
+    <unit id="string.language_system">
+      <segment state="translated">
+        <source>System default</source>
+        <target>Stelselverstek</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

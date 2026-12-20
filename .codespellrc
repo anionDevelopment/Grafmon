@@ -1,3 +1,4 @@
 [codespell]
-skip = ./.git,*/Other/Artifacts,*/Other/Resources/Artifacts,*/Other/Metrics,*/Other/Logs,*/Other/Resources/DependentCodeUnits,*/TestCoverageHistory,*/TestCoverageBadges,*/build,*/.gradle,*/__pycache__,*/.ScriptCollection/Cache,*.svg,*/gradlew,*/gradlew.bat
+skip = ./.git,*/Other/Artifacts,*/Other/Resources/Artifacts,*/Other/Metrics,*/Other/Logs,*/Other/Resources/DependentCodeUnits,*/TestCoverageHistory,*/TestCoverageBadges,*/build,*/.gradle,*/__pycache__,*/.ScriptCollection/Cache,*.svg,*/gradlew,*/gradlew.bat,*/Other/Resources/Translations/messages.*.xlf
+# The translated xlf-files contain texts in other languages, which codespell would report as typos.
 # The gradle-wrapper (gradlew/gradlew.bat) is third-party tooling.

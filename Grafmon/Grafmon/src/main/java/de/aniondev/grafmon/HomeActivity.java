@@ -1,66 +1,64 @@
 package de.aniondev.grafmon;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ListView;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import de.aniondev.grafmon.servers.DefaultDashboard;
+import de.aniondev.grafmon.servers.DefaultDashboardRepository;
+import de.aniondev.grafmon.servers.DefaultDashboardResolver;
 import de.aniondev.grafmon.servers.GrafanaServer;
+import de.aniondev.grafmon.servers.OpenableDashboard;
 import de.aniondev.grafmon.servers.ServerRepository;
-import de.aniondev.grafmon.servers.ServerStatus;
-import de.aniondev.grafmon.servers.ServerStatusChecker;
 
 /**
- * Shows all configured grafana-instances, each with an indicator whether it is reachable and whether the login works
- * there. A click on an instance with a working login shows its dashboards; a click on any other instance shows the
- * error-message of the check.
+ * The home-screen, which is shown when the app is started. It shows the default-dashboard if one is set and it can be
+ * shown (its grafana-instance is reachable, the login works and the dashboard exists), otherwise a message.
  */
 public final class HomeActivity extends AppCompatActivity {
 
     private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
-    private final List<GrafanaServer> servers = new ArrayList<>();
-    private final Map<String, ServerStatus> statuses = new HashMap<>();
+
+    private ViewGroup dashboardContainer;
+    private TextView statusText;
 
     /**
-     * Identifies the current round of checks, so that the result of a check which was started before the list was
-     * reloaded is ignored.
+     * The web-view which shows the default-dashboard, or null while no dashboard is shown.
      */
-    private int checkRound = 0;
+    private DashboardWebView dashboardWebView;
 
-    private ServerStatusAdapter adapter;
-    private TextView statusText;
+    /**
+     * The grafana-instance and the dashboard which are shown or currently loaded, or null if there is none.
+     */
+    private GrafanaServer requestedServer;
+    private String requestedDashboardUid;
+
+    /**
+     * Identifies the current loading-process, so that the result of an outdated one is ignored.
+     */
+    private int loadingRound = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
+        dashboardContainer = findViewById(R.id.dashboard_container);
         statusText = findViewById(R.id.status_text);
-        ListView serverList = findViewById(R.id.server_list);
-        adapter = new ServerStatusAdapter(this, servers, statuses);
-        serverList.setAdapter(adapter);
-        serverList.setOnItemClickListener((parent, view, position, id) -> onServerClicked(servers.get(position)));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // The servers may have been changed in the settings in the meantime, so they are reloaded and checked whenever
-        // this page is shown again.
-        checkServers();
+        // The default-dashboard or its server may have been changed in the settings in the meantime.
+        showDefaultDashboard();
     }
 
     @Override
@@ -74,54 +72,80 @@ public final class HomeActivity extends AppCompatActivity {
         return Navigation.handleMenuItem(this, item) || super.onOptionsItemSelected(item);
     }
 
-    private void checkServers() {
-        checkRound++;
-        int round = checkRound;
-        servers.clear();
-        servers.addAll(new ServerRepository(this).getAll());
-        statuses.clear();
-        for (GrafanaServer server : servers) {
-            statuses.put(server.getId(), ServerStatus.checking());
+    @Override
+    protected void onPause() {
+        super.onPause();
+        DashboardWebView.persistSession();
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        return (dashboardWebView != null && dashboardWebView.handleKeyDown(keyCode)) || super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    protected void onDestroy() {
+        removeDashboard();
+        super.onDestroy();
+    }
+
+    private void showDefaultDashboard() {
+        DefaultDashboard defaultDashboard = new DefaultDashboardRepository(this).get();
+        GrafanaServer server = defaultDashboard == null ? null : new ServerRepository(this).get(defaultDashboard.getServerId());
+        if (server == null) {
+            loadingRound++;
+            requestedServer = null;
+            requestedDashboardUid = null;
+            showMessage(getString(R.string.no_default_dashboard));
+            return;
         }
-        adapter.notifyDataSetChanged();
-        statusText.setVisibility(servers.isEmpty() ? View.VISIBLE : View.GONE);
-        ServerStatusChecker checker = new ServerStatusChecker();
-        for (GrafanaServer server : new ArrayList<>(servers)) {
-            BackgroundExecution.getExecutor().execute(() -> {
-                ServerStatus status = checker.check(server);
-                mainThreadHandler.post(() -> {
-                    if (round == checkRound && !isDestroyed()) {
-                        statuses.put(server.getId(), status);
-                        adapter.notifyDataSetChanged();
-                    }
-                });
+        if (server.equals(requestedServer) && defaultDashboard.getDashboardUid().equals(requestedDashboardUid)) {
+            return;
+        }
+        requestedServer = server;
+        requestedDashboardUid = defaultDashboard.getDashboardUid();
+        loadingRound++;
+        int round = loadingRound;
+        showMessage(getString(R.string.loading_default_dashboard));
+        BackgroundExecution.getExecutor().execute(() -> {
+            OpenableDashboard openableDashboard = new DefaultDashboardResolver().resolve(defaultDashboard, server);
+            mainThreadHandler.post(() -> {
+                if (round != loadingRound || isDestroyed()) {
+                    return;
+                }
+                if (openableDashboard == null) {
+                    // Forgotten, so that loading it is tried again when this page is shown the next time.
+                    requestedServer = null;
+                    requestedDashboardUid = null;
+                    showMessage(getString(R.string.default_dashboard_not_shown, defaultDashboard.getDashboardTitle(), server.getLabel()));
+                } else {
+                    showDashboard(openableDashboard);
+                }
             });
-        }
+        });
     }
 
-    private void onServerClicked(GrafanaServer server) {
-        ServerStatus status = statuses.get(server.getId());
-        switch (status.getState()) {
-            case OK:
-                startActivity(new Intent(this, DashboardsActivity.class).putExtra(DashboardsActivity.EXTRA_SERVER_ID, server.getId()));
-                break;
-            case LOGIN_FAILED:
-                showError(R.string.login_failed_title, status.getMessage());
-                break;
-            case UNREACHABLE:
-                showError(R.string.server_unreachable_title, status.getMessage());
-                break;
-            case CHECKING:
-                // The result is not known yet, so there is nothing to show.
-                break;
-        }
+    private void showDashboard(OpenableDashboard dashboard) {
+        statusText.setVisibility(View.GONE);
+        setTitle(dashboard.getDashboard().getTitle());
+        dashboardWebView = new DashboardWebView(this);
+        dashboardContainer.addView(dashboardWebView.getView());
+        DashboardWebView.handOverSession(dashboard);
+        dashboardWebView.load(DashboardWebView.getUrl(dashboard));
     }
 
-    private void showError(int titleId, String message) {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(titleId)
-                .setMessage(message)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+    private void showMessage(String message) {
+        removeDashboard();
+        setTitle(R.string.app_name);
+        statusText.setText(message);
+        statusText.setVisibility(View.VISIBLE);
+    }
+
+    private void removeDashboard() {
+        if (dashboardWebView != null) {
+            dashboardContainer.removeView(dashboardWebView.getView());
+            dashboardWebView.destroy();
+            dashboardWebView = null;
+        }
     }
 }

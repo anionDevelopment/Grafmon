@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Copy link" is shown as icon of Material Symbols left of "Home" and "Settings" (orderInCategory: see menu/navigation.xml).
+<!-- "Copy link" is shown as icon of Material Symbols left of "Home", "Servers" and "Settings" (orderInCategory: see menu/navigation.xml).
      Its title is still used as content-description and tooltip of the icon. It is always shown in the action-bar for the
      same reason as the items in menu/navigation.xml. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"

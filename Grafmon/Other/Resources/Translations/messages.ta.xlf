@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ta">
+  <file id="android" original="src/main/res/values">
+    <unit id="string.home">
+      <segment state="translated">
+        <source>Home</source>
+        <target>முகப்பு</target>
+      </segment>
+    </unit>
+    <unit id="string.settings">
+      <segment state="translated">
+        <source>Settings</source>
+        <target>அமைப்புகள்</target>
+      </segment>
+    </unit>
+    <unit id="string.version_name">
+      <segment state="translated">
+        <source>Version %1$s</source>
+        <target>பதிப்பு %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.save">
+      <segment state="translated">
+        <source>Save</source>
+        <target>சேமி</target>
+      </segment>
+    </unit>
+    <unit id="string.delete">
+      <segment state="translated">
+        <source>Delete</source>
+        <target>நீக்கு</target>
+      </segment>
+    </unit>
+    <unit id="string.choose">
+      <segment state="translated">
+        <source>Choose</source>
+        <target>தேர்ந்தெடு</target>
+      </segment>
+    </unit>
+    <unit id="string.remove">
+      <segment state="translated">
+        <source>Remove</source>
+        <target>அகற்று</target>
+      </segment>
+    </unit>
+    <unit id="string.grafana_servers">
+      <segment state="translated">
+        <source>Grafana-servers</source>
+        <target>Grafana சேவையகங்கள்</target>
+      </segment>
+    </unit>
+    <unit id="string.no_servers">
+      <segment state="translated">
+        <source>No grafana-server is configured. Add one in the settings.</source>
+        <target>Grafana சேவையகம் எதுவும் உள்ளமைக்கப்படவில்லை. அமைப்புகளில் ஒன்றைச் சேர்க்கவும்.</target>
+      </segment>
+    </unit>
+    <unit id="string.add_server">
+      <segment state="translated">
+        <source>Add server</source>
+        <target>சேவையகத்தைச் சேர்</target>
+      </segment>
+    </unit>
+    <unit id="string.edit_server">
+      <segment state="translated">
+        <source>Edit server</source>
+        <target>சேவையகத்தைத் திருத்து</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label">
+      <segment state="translated">
+        <source>Label (optional)</source>
+        <target>லேபிள் (விருப்பத்தேர்வு)</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label_hint">
+      <segment state="translated">
+        <source>If empty, the domain of the URL is used</source>
+        <target>வெறுமையாக இருந்தால் URL இன் டொமைன் பயன்படுத்தப்படும்</target>
+      </segment>
+    </unit>
+    <unit id="string.server_url">
+      <segment state="translated">
+        <source>URL of the grafana-instance</source>
+        <target>Grafana நிகழ்வின் URL</target>
+      </segment>
+    </unit>
+    <unit id="string.username">
+      <segment state="translated">
+        <source>Username</source>
+        <target>பயனர்பெயர்</target>
+      </segment>
+    </unit>
+    <unit id="string.password">
+      <segment state="translated">
+        <source>Password</source>
+        <target>கடவுச்சொல்</target>
+      </segment>
+    </unit>
+    <unit id="string.invalid_server_url">
+      <segment state="translated">
+        <source>The URL must start with http:// or https:// and contain a host.</source>
+        <target>URL http:// அல்லது https:// உடன் தொடங்கி ஹோஸ்ட்டைக் கொண்டிருக்க வேண்டும்.</target>
+      </segment>
+    </unit>
+    <unit id="string.username_missing">
+      <segment state="translated">
+        <source>The username must not be empty.</source>
+        <target>பயனர்பெயர் வெறுமையாக இருக்கக்கூடாது.</target>
+      </segment>
+    </unit>
+    <unit id="string.password_missing">
+      <segment state="translated">
+        <source>The password must not be empty.</source>
+        <target>கடவுச்சொல் வெறுமையாக இருக்கக்கூடாது.</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_title">
+      <segment state="translated">
+        <source>Unencrypted connection</source>
+        <target>குறியாக்கப்படாத இணைப்பு</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_message">
+      <segment state="translated">
+        <source>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</source>
+        <target>சேவையகம் சேமிக்கப்பட்டது. அதன் URL http:// உடன் தொடங்குவதால் இணைப்பு குறியாக்கப்படவில்லை: அதே வலையமைப்பில் உள்ள மற்றவர்கள் கடவுச்சொல்லையும் டாஷ்போர்டுகளின் உள்ளடக்கத்தையும் படிக்க முடியும். அதற்குப் பதிலாக https:// ஐப் பயன்படுத்துமாறு கடுமையாகப் பரிந்துரைக்கப்படுகிறது.</target>
+      </segment>
+    </unit>
+    <unit id="string.status_checking">
+      <segment state="translated">
+        <source>The check is running</source>
+        <target>சரிபார்ப்பு நடைபெறுகிறது</target>
+      </segment>
+    </unit>
+    <unit id="string.status_ok">
+      <segment state="translated">
+        <source>The server is reachable and the login works</source>
+        <target>சேவையகத்தை அணுக முடிகிறது, உள்நுழைவு செயல்படுகிறது</target>
+      </segment>
+    </unit>
+    <unit id="string.status_login_failed">
+      <segment state="translated">
+        <source>The login does not work</source>
+        <target>உள்நுழைவு செயல்படவில்லை</target>
+      </segment>
+    </unit>
+    <unit id="string.status_unreachable">
+      <segment state="translated">
+        <source>The server is not reachable</source>
+        <target>சேவையகத்தை அணுக முடியவில்லை</target>
+      </segment>
+    </unit>
+    <unit id="string.login_failed_title">
+      <segment state="translated">
+        <source>Login does not work</source>
+        <target>உள்நுழைவு செயல்படவில்லை</target>
+      </segment>
+    </unit>
+    <unit id="string.server_unreachable_title">
+      <segment state="translated">
+        <source>Server not reachable</source>
+        <target>சேவையகத்தை அணுக முடியவில்லை</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards">
+      <segment state="translated">
+        <source>Loading dashboards…</source>
+        <target>டாஷ்போர்டுகளை ஏற்றுகிறது…</target>
+      </segment>
+    </unit>
+    <unit id="string.no_dashboards">
+      <segment state="translated">
+        <source>No dashboards found.</source>
+        <target>டாஷ்போர்டுகள் எதுவும் கிடைக்கவில்லை.</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards_failed">
+      <segment state="translated">
+        <source>Loading the dashboards failed: %1$s</source>
+        <target>டாஷ்போர்டுகளை ஏற்ற முடியவில்லை: %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.copy_link">
+      <segment state="translated">
+        <source>Copy link</source>
+        <target>இணைப்பை நகலெடு</target>
+      </segment>
+    </unit>
+    <unit id="string.link_to_grafana">
+      <segment state="translated">
+        <source>Link to grafana</source>
+        <target>Grafana க்கான இணைப்பு</target>
+      </segment>
+    </unit>
+    <unit id="string.link_copied">
+      <segment state="translated">
+        <source>Copied %1$s</source>
+        <target>%1$s நகலெடுக்கப்பட்டது</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard">
+      <segment state="translated">
+        <source>Default dashboard</source>
+        <target>இயல்புநிலை டாஷ்போர்டு</target>
+      </segment>
+    </unit>
+    <unit id="string.no_default_dashboard">
+      <segment state="translated">
+        <source>No default dashboard set.</source>
+        <target>இயல்புநிலை டாஷ்போர்டு அமைக்கப்படவில்லை.</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_description">
+      <segment state="translated">
+        <source>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</source>
+        <target>%2$s இல் உள்ள %1$s முகப்புத் திரையில் காட்டப்படும் (அணுக முடிந்து உள்நுழைவு செயல்பட்டால்).</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_default_dashboard">
+      <segment state="translated">
+        <source>Loading default dashboard…</source>
+        <target>இயல்புநிலை டாஷ்போர்டை ஏற்றுகிறது…</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_not_shown">
+      <segment state="translated">
+        <source>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</source>
+        <target>%2$s இல் உள்ள இயல்புநிலை டாஷ்போர்டு %1$s ஐக் காட்ட முடியவில்லை. சேவையகத்தை அணுக முடிகிறதா, உள்நுழைவு செயல்படுகிறதா என்பதைச் சேவையகப் பட்டியல் தெரிவிக்கும்.</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_server">
+      <segment state="translated">
+        <source>Choose server</source>
+        <target>சேவையகத்தைத் தேர்ந்தெடு</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_dashboard">
+      <segment state="translated">
+        <source>Choose dashboard</source>
+        <target>டாஷ்போர்டைத் தேர்ந்தெடு</target>
+      </segment>
+    </unit>
+    <unit id="string.language">
+      <segment state="translated">
+        <source>Language</source>
+        <target>மொழி</target>
+      </segment>
+    </unit>
+    <unit id="string.language_system">
+      <segment state="translated">
+        <source>System default</source>
+        <target>கணினி இயல்புநிலை</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

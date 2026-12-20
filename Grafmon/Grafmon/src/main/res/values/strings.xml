@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Grafmon</string>
+    <string name="app_name" translatable="false">Grafmon</string>
     <string name="home">Home</string>
     <string name="settings">Settings</string>
-    <string name="version_name">Version %1$s</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="choose">Choose</string>
     <string name="remove">Remove</string>
-    <string name="starting">Starting…</string>
 
     <string name="grafana_servers">Grafana-servers</string>
     <string name="no_servers">No grafana-server is configured. Add one in the settings.</string>
@@ -17,7 +15,7 @@
     <string name="server_label">Label (optional)</string>
     <string name="server_label_hint">If empty, the domain of the URL is used</string>
     <string name="server_url">URL of the grafana-instance</string>
-    <string name="server_url_hint">https://grafana.example.com</string>
+    <string name="server_url_hint" translatable="false">https://grafana.example.com</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
     <string name="invalid_server_url">The URL must start with http:// or https:// and contain a host.</string>
@@ -41,8 +39,13 @@
     <string name="link_copied">Copied %1$s</string>
 
     <string name="default_dashboard">Default dashboard</string>
-    <string name="no_default_dashboard">No default dashboard is defined, so the home-screen is shown when the app is started.</string>
-    <string name="default_dashboard_description">%1$s on %2$s is shown when the app is started (if it is reachable and the login works).</string>
+    <string name="no_default_dashboard">No default dashboard set.</string>
+    <string name="default_dashboard_description">%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</string>
+    <string name="loading_default_dashboard">Loading default dashboard…</string>
+    <string name="default_dashboard_not_shown">The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</string>
     <string name="choose_server">Choose server</string>
     <string name="choose_dashboard">Choose dashboard</string>
+
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
 </resources>

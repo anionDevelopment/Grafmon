@@ -16,7 +16,7 @@ The gradle-version is pinned by the gradle-wrapper (`Grafmon/gradle/wrapper/grad
 
 A productive build additionally requires the environment-variables `Android_Signing_Keystore`, `Android_Signing_StorePassword`, `Android_Signing_KeyAlias` and `Android_Signing_KeyPassword` (the upload-key for Google Play, see "Signing" in the [ReadMe.md](../../../ReadMe.md) of the codeunit). They are deliberately not declared in `.ScriptCollection/ProductInformation.xml`, because then every build would require them. The android-task-runner has to run ScriptCollection 4.4.73 or newer for a productive build.
 
-Regenerating the pictures (see `Other/Resources/PictureGenerationScripts`) additionally requires the python-package `Pillow`. It is not required to build the codeunit, because the generated pictures are part of the repository.
+The pictures (see `Other/Resources/PictureGenerationScripts`) are regenerated on every build by `Other/Scripts/PrepareBuildCodeunits.py` of the repository inside a container of the `SCBuilder`-image, so the build requires `docker` but not the python-package `Pillow` on the machine. `Pillow` is only required to run the picture-generation-scripts directly on the machine.
 
 ## IDE
 

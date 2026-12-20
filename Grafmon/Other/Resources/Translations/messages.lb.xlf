@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="lb">
+  <file id="android" original="src/main/res/values">
+    <unit id="string.home">
+      <segment state="translated">
+        <source>Home</source>
+        <target>Doheem</target>
+      </segment>
+    </unit>
+    <unit id="string.settings">
+      <segment state="translated">
+        <source>Settings</source>
+        <target>Astellungen</target>
+      </segment>
+    </unit>
+    <unit id="string.version_name">
+      <segment state="translated">
+        <source>Version %1$s</source>
+        <target>Versioun %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.save">
+      <segment state="translated">
+        <source>Save</source>
+        <target>Späicheren</target>
+      </segment>
+    </unit>
+    <unit id="string.delete">
+      <segment state="translated">
+        <source>Delete</source>
+        <target>Läschen</target>
+      </segment>
+    </unit>
+    <unit id="string.choose">
+      <segment state="translated">
+        <source>Choose</source>
+        <target>Auswielen</target>
+      </segment>
+    </unit>
+    <unit id="string.remove">
+      <segment state="translated">
+        <source>Remove</source>
+        <target>Ewechhuelen</target>
+      </segment>
+    </unit>
+    <unit id="string.grafana_servers">
+      <segment state="translated">
+        <source>Grafana-servers</source>
+        <target>Grafana-Serveren</target>
+      </segment>
+    </unit>
+    <unit id="string.no_servers">
+      <segment state="translated">
+        <source>No grafana-server is configured. Add one in the settings.</source>
+        <target>Et ass kee Grafana-Server konfiguréiert. Setzt een an den Astellungen derbäi.</target>
+      </segment>
+    </unit>
+    <unit id="string.add_server">
+      <segment state="translated">
+        <source>Add server</source>
+        <target>Server derbäisetzen</target>
+      </segment>
+    </unit>
+    <unit id="string.edit_server">
+      <segment state="translated">
+        <source>Edit server</source>
+        <target>Server änneren</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label">
+      <segment state="translated">
+        <source>Label (optional)</source>
+        <target>Bezeechnung (optional)</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label_hint">
+      <segment state="translated">
+        <source>If empty, the domain of the URL is used</source>
+        <target>Wann et eidel ass, gëtt d'Domain vun der URL benotzt</target>
+      </segment>
+    </unit>
+    <unit id="string.server_url">
+      <segment state="translated">
+        <source>URL of the grafana-instance</source>
+        <target>URL vun der Grafana-Instanz</target>
+      </segment>
+    </unit>
+    <unit id="string.username">
+      <segment state="translated">
+        <source>Username</source>
+        <target>Benotzernumm</target>
+      </segment>
+    </unit>
+    <unit id="string.password">
+      <segment state="translated">
+        <source>Password</source>
+        <target>Passwuert</target>
+      </segment>
+    </unit>
+    <unit id="string.invalid_server_url">
+      <segment state="translated">
+        <source>The URL must start with http:// or https:// and contain a host.</source>
+        <target>D'URL muss mat http:// oder https:// ufänken an en Host enthalen.</target>
+      </segment>
+    </unit>
+    <unit id="string.username_missing">
+      <segment state="translated">
+        <source>The username must not be empty.</source>
+        <target>De Benotzernumm däerf net eidel sinn.</target>
+      </segment>
+    </unit>
+    <unit id="string.password_missing">
+      <segment state="translated">
+        <source>The password must not be empty.</source>
+        <target>D'Passwuert däerf net eidel sinn.</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_title">
+      <segment state="translated">
+        <source>Unencrypted connection</source>
+        <target>Onverschlësselt Verbindung</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_message">
+      <segment state="translated">
+        <source>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</source>
+        <target>De Server gouf gespäichert. Seng URL fänkt mat http:// un, dofir ass d'Verbindung net verschlësselt: D'Passwuert an den Inhalt vun den Dashboarden kënne vun anere Leit am selwechte Netzwierk gelies ginn. Et gëtt dringend ugeroden, amplaz https:// ze benotzen.</target>
+      </segment>
+    </unit>
+    <unit id="string.status_checking">
+      <segment state="translated">
+        <source>The check is running</source>
+        <target>D'Iwwerpréifung leeft</target>
+      </segment>
+    </unit>
+    <unit id="string.status_ok">
+      <segment state="translated">
+        <source>The server is reachable and the login works</source>
+        <target>De Server ass erreechbar an d'Umeldung funktionéiert</target>
+      </segment>
+    </unit>
+    <unit id="string.status_login_failed">
+      <segment state="translated">
+        <source>The login does not work</source>
+        <target>D'Umeldung funktionéiert net</target>
+      </segment>
+    </unit>
+    <unit id="string.status_unreachable">
+      <segment state="translated">
+        <source>The server is not reachable</source>
+        <target>De Server ass net erreechbar</target>
+      </segment>
+    </unit>
+    <unit id="string.login_failed_title">
+      <segment state="translated">
+        <source>Login does not work</source>
+        <target>Umeldung funktionéiert net</target>
+      </segment>
+    </unit>
+    <unit id="string.server_unreachable_title">
+      <segment state="translated">
+        <source>Server not reachable</source>
+        <target>Server net erreechbar</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards">
+      <segment state="translated">
+        <source>Loading dashboards…</source>
+        <target>Dashboarde ginn geluede …</target>
+      </segment>
+    </unit>
+    <unit id="string.no_dashboards">
+      <segment state="translated">
+        <source>No dashboards found.</source>
+        <target>Keng Dashboarde fonnt.</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards_failed">
+      <segment state="translated">
+        <source>Loading the dashboards failed: %1$s</source>
+        <target>D'Dashboarde konnten net geluede ginn: %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.copy_link">
+      <segment state="translated">
+        <source>Copy link</source>
+        <target>Link kopéieren</target>
+      </segment>
+    </unit>
+    <unit id="string.link_to_grafana">
+      <segment state="translated">
+        <source>Link to grafana</source>
+        <target>Link op Grafana</target>
+      </segment>
+    </unit>
+    <unit id="string.link_copied">
+      <segment state="translated">
+        <source>Copied %1$s</source>
+        <target>%1$s kopéiert</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard">
+      <segment state="translated">
+        <source>Default dashboard</source>
+        <target>Standarddashboard</target>
+      </segment>
+    </unit>
+    <unit id="string.no_default_dashboard">
+      <segment state="translated">
+        <source>No default dashboard set.</source>
+        <target>Kee Standarddashboard festgeluecht.</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_description">
+      <segment state="translated">
+        <source>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</source>
+        <target>%1$s op %2$s gëtt um Startbildschierm ugewisen (wann et erreechbar ass an d'Umeldung funktionéiert).</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_default_dashboard">
+      <segment state="translated">
+        <source>Loading default dashboard…</source>
+        <target>Standarddashboard gëtt gelueden …</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_not_shown">
+      <segment state="translated">
+        <source>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</source>
+        <target>D'Standarddashboard %1$s op %2$s kann net ugewise ginn. D'Serverlëscht weist un, ob de Server erreechbar ass an d'Umeldung funktionéiert.</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_server">
+      <segment state="translated">
+        <source>Choose server</source>
+        <target>Server auswielen</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_dashboard">
+      <segment state="translated">
+        <source>Choose dashboard</source>
+        <target>Dashboard auswielen</target>
+      </segment>
+    </unit>
+    <unit id="string.language">
+      <segment state="translated">
+        <source>Language</source>
+        <target>Sprooch</target>
+      </segment>
+    </unit>
+    <unit id="string.language_system">
+      <segment state="translated">
+        <source>System default</source>
+        <target>Systemstandard</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

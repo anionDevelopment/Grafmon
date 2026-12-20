@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file is generated out of the translations in "Other/Resources/Translations". Do not modify. -->
+<resources>
+    <string name="home">בית</string>
+    <string name="settings">הגדרות</string>
+    <string name="save">שמור</string>
+    <string name="delete">Delete</string>
+    <string name="choose">בוחרים</string>
+    <string name="remove">להסיר</string>
+    <string name="grafana_servers">Grafana-servers</string>
+    <string name="no_servers">שום גרפן-סרבר אינו מוגדר. הוסף אחד בהגדרות.</string>
+    <string name="add_server">הוסף Server</string>
+    <string name="edit_server">Edit Server</string>
+    <string name="server_label">תוויות (אופציונלי)</string>
+    <string name="server_label_hint">אם ריק, התחום של כתובת ה-URL משמש</string>
+    <string name="server_url">כתובת: Garafana-instance</string>
+    <string name="username">שם המשתמש</string>
+    <string name="password">סיסמה</string>
+    <string name="invalid_server_url">כתובת ה-URL חייבת להתחיל ב- http או ב-https ותכלול מארח.</string>
+    <string name="username_missing">שם המשתמש לא צריך להיות ריק.</string>
+    <string name="password_missing">הסיסמה לא צריכה להיות ריקה.</string>
+    <string name="unencrypted_connection_title">קשר בלתי ידוע</string>
+    <string name="unencrypted_connection_message">השרת ניצל. כתובת ה-URL שלה מתחילה ב- http: לכן החיבור אינו מוצפן: הסיסמה והתוכן של המחוונים ניתן לקרוא על ידי אחרים באותה רשת. מומלץ להשתמש ב-https.</string>
+    <string name="status_checking">הסימון רץ</string>
+    <string name="status_ok">השרת ניתן להגיע והחיבור עובד</string>
+    <string name="status_login_failed">הכניסה לא עובדת</string>
+    <string name="status_unreachable">השרת אינו ניתן להגיע</string>
+    <string name="login_failed_title">כניסה לא עובדת</string>
+    <string name="server_unreachable_title">Server לא ניתן להגיע</string>
+    <string name="loading_dashboards">טעינת לוחיות..</string>
+    <string name="no_dashboards">לא נמצאו מחוונים.</string>
+    <string name="loading_dashboards_failed">טעינת לוחות המחוונים נכשלה: %1$s</string>
+    <string name="copy_link">קישור</string>
+    <string name="link_to_grafana">קישור ל grafana</string>
+    <string name="link_copied">הועתק %1$s</string>
+    <string name="default_dashboard">Default</string>
+    <string name="no_default_dashboard">אין לוח נתונים מראש.</string>
+    <string name="default_dashboard_description">%1$s ב-%2$s מוצג במסך הבית (אם ניתן להגיע אליו וההתחברות עובדת).</string>
+    <string name="loading_default_dashboard">טעינת לוח המחוונים של ברירת מחדל..</string>
+    <string name="default_dashboard_not_shown">לא ניתן להציג את לוח המחוונים המוגדר כברירת מחדל %1$s ב-%2$s. רשימת השרתים מציינת אם ניתן להגיע לשרת ואם ההתחברות עובדת.</string>
+    <string name="choose_server">בחר שרת</string>
+    <string name="choose_dashboard">בחר לוח המחוונים</string>
+    <string name="language">שפה</string>
+    <string name="language_system">מערכת ברירת מחדל</string>
+</resources>

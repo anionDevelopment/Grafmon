@@ -4,8 +4,8 @@ Grafmon is an android-app to view grafana-dashboards.
 
 ## Codeunits
 
-| Codeunit | Description |
-| -------- | ----------- |
+| Codeunit                       | Description             |
+| ------------------------------ | ----------------------- |
 | [Grafmon](./Grafmon/ReadMe.md) | The android-app (java). |
 
 ## Build

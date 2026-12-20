@@ -1,9 +1,9 @@
 Grafmon shows the dashboards of your self-hosted Grafana instances.
 
 * Add one or more Grafana servers with an optional label, address, username and password.
-* The home screen shows for every server whether it is reachable and whether the login works.
+* The server list, which is reachable from every page, shows for every server whether it is reachable and whether the login works.
 * Open the dashboards of a server and view them in kiosk mode. The app logs in itself, so the Grafana login page is not shown.
-* Optionally choose a default dashboard which is shown directly when the app is started.
+* Optionally choose a default dashboard which is shown on the home screen when the app is started.
 
 The passwords are stored encrypted with a key of the Android keystore and are excluded from backups.
 A warning is shown for servers which are addressed via unencrypted http.

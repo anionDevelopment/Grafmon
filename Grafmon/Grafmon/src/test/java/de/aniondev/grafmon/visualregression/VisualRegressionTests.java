@@ -31,6 +31,7 @@ import de.aniondev.grafmon.DashboardsActivity;
 import de.aniondev.grafmon.HomeActivity;
 import de.aniondev.grafmon.R;
 import de.aniondev.grafmon.ServerEditActivity;
+import de.aniondev.grafmon.ServersActivity;
 import de.aniondev.grafmon.SettingsActivity;
 import de.aniondev.grafmon.grafana.FakeGrafanaServer;
 import de.aniondev.grafmon.servers.DefaultDashboard;
@@ -124,27 +125,32 @@ public class VisualRegressionTests {
     }
 
     @Test
-    public void homeScreenWithoutServers() {
-        capture(Robolectric.buildActivity(HomeActivity.class).setup().get(), "home-screen-without-servers");
+    public void homeScreenWithoutDefaultDashboard() {
+        capture(Robolectric.buildActivity(HomeActivity.class).setup().get(), "home-screen-without-default-dashboard");
     }
 
     @Test
-    public void homeScreenWithServers() {
-        addServers();
-
-        capture(Robolectric.buildActivity(HomeActivity.class).setup().get(), "home-screen-with-servers");
+    public void serverListWithoutServers() {
+        capture(Robolectric.buildActivity(ServersActivity.class).setup().get(), "server-list-without-servers");
     }
 
     @Test
-    public void homeScreenWithErrorOfLogin() {
+    public void serverListWithServers() {
         addServers();
-        HomeActivity activity = Robolectric.buildActivity(HomeActivity.class).setup().get();
+
+        capture(Robolectric.buildActivity(ServersActivity.class).setup().get(), "server-list-with-servers");
+    }
+
+    @Test
+    public void serverListWithErrorOfLogin() {
+        addServers();
+        ServersActivity activity = Robolectric.buildActivity(ServersActivity.class).setup().get();
         shadowOf(Looper.getMainLooper()).idle();
         ListView serverList = activity.findViewById(R.id.server_list);
 
         serverList.performItemClick(serverList.getChildAt(1), 1, 1);
 
-        captureScreen(activity, "home-screen-with-error-of-login");
+        captureScreen(activity, "server-list-with-error-of-login");
     }
 
     @Test

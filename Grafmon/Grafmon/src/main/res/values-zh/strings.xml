@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file is generated out of the translations in "Other/Resources/Translations". Do not modify. -->
+<resources>
+    <string name="home">主页</string>
+    <string name="settings">设置</string>
+    <string name="save">保存</string>
+    <string name="delete">删除</string>
+    <string name="choose">选择</string>
+    <string name="remove">移除</string>
+    <string name="grafana_servers">Grafana 服务器</string>
+    <string name="no_servers">未配置 Grafana 服务器。请在设置中添加一个。</string>
+    <string name="add_server">添加服务器</string>
+    <string name="edit_server">编辑服务器</string>
+    <string name="server_label">标签（可选）</string>
+    <string name="server_label_hint">如果为空，则使用 URL 的域名</string>
+    <string name="server_url">Grafana 实例的 URL</string>
+    <string name="username">用户名</string>
+    <string name="password">密码</string>
+    <string name="invalid_server_url">URL 必须以 http:// 或 https:// 开头并包含主机。</string>
+    <string name="username_missing">用户名不能为空。</string>
+    <string name="password_missing">密码不能为空。</string>
+    <string name="unencrypted_connection_title">未加密的连接</string>
+    <string name="unencrypted_connection_message">服务器已保存。其 URL 以 http:// 开头，因此连接未加密：同一网络中的其他人可以读取密码和仪表板的内容。强烈建议改用 https://。</string>
+    <string name="status_checking">正在检查</string>
+    <string name="status_ok">服务器可访问且登录有效</string>
+    <string name="status_login_failed">登录无效</string>
+    <string name="status_unreachable">无法访问服务器</string>
+    <string name="login_failed_title">登录无效</string>
+    <string name="server_unreachable_title">无法访问服务器</string>
+    <string name="loading_dashboards">正在加载仪表板…</string>
+    <string name="no_dashboards">未找到仪表板。</string>
+    <string name="loading_dashboards_failed">加载仪表板失败：%1$s</string>
+    <string name="copy_link">复制链接</string>
+    <string name="link_to_grafana">Grafana 链接</string>
+    <string name="link_copied">已复制 %1$s</string>
+    <string name="default_dashboard">默认仪表板</string>
+    <string name="no_default_dashboard">未设置默认仪表板。</string>
+    <string name="default_dashboard_description">%2$s 上的 %1$s 将显示在主屏幕上（如果可以访问且登录有效）。</string>
+    <string name="loading_default_dashboard">正在加载默认仪表板…</string>
+    <string name="default_dashboard_not_shown">无法显示 %2$s 上的默认仪表板 %1$s。服务器列表会显示服务器是否可访问以及登录是否有效。</string>
+    <string name="choose_server">选择服务器</string>
+    <string name="choose_dashboard">选择仪表板</string>
+    <string name="language">语言</string>
+    <string name="language_system">系统默认</string>
+</resources>

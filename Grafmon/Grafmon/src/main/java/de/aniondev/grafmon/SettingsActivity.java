@@ -18,6 +18,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import de.aniondev.grafmon.grafana.DashboardSummary;
 import de.aniondev.grafmon.grafana.GrafanaClient;
@@ -29,8 +30,8 @@ import de.aniondev.grafmon.servers.GrafanaServer;
 import de.aniondev.grafmon.servers.ServerRepository;
 
 /**
- * Lets the user manage the configured grafana-instances and define the default-dashboard, which is shown when the app
- * is started. It also shows the version of the app.
+ * Lets the user manage the configured grafana-instances, define the default-dashboard, which is shown on the
+ * home-screen, and choose the language of the app. It also shows the version of the app.
  */
 public final class SettingsActivity extends AppCompatActivity {
 
@@ -47,6 +48,10 @@ public final class SettingsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        // The label of the manifest is resolved in the language of the operating-system, so the title is set again in the
+        // chosen language of the app.
+        setTitle(R.string.settings);
+        showLanguage();
         serverRepository = new ServerRepository(this);
         defaultDashboardRepository = new DefaultDashboardRepository(this);
         defaultDashboardText = findViewById(R.id.default_dashboard_text);
@@ -63,7 +68,7 @@ public final class SettingsActivity extends AppCompatActivity {
             showDefaultDashboard();
         });
         TextView versionText = findViewById(R.id.version_text);
-        versionText.setText(getString(R.string.version_name, AppVersion.getVersionName(this)));
+        versionText.setText(AppVersion.getDisplayVersion(this));
     }
 
     @Override
@@ -87,6 +92,38 @@ public final class SettingsActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         return Navigation.handleMenuItem(this, item) || super.onOptionsItemSelected(item);
+    }
+
+    private void showLanguage() {
+        Button languageButton = findViewById(R.id.language_button);
+        String languageTag = AppCulture.getSelected();
+        languageButton.setText(languageTag.equals(AppCulture.SYSTEM) ? getString(R.string.language_system) : AppCulture.getDisplayName(languageTag));
+        languageButton.setOnClickListener(view -> chooseLanguage());
+    }
+
+    private void chooseLanguage() {
+        String[] availableCultures = getResources().getStringArray(R.array.available_cultures);
+        String[] languageTags = new String[availableCultures.length + 1];
+        String[] names = new String[availableCultures.length + 1];
+        languageTags[0] = AppCulture.SYSTEM;
+        names[0] = getString(R.string.language_system);
+        int selected = 0;
+        Locale selectedLocale = Locale.forLanguageTag(AppCulture.getSelected());
+        for (int index = 0; index < availableCultures.length; index++) {
+            languageTags[index + 1] = availableCultures[index];
+            names[index + 1] = AppCulture.getDisplayName(availableCultures[index]);
+            if (Locale.forLanguageTag(availableCultures[index]).equals(selectedLocale)) {
+                selected = index + 1;
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.language)
+                .setSingleChoiceItems(names, selected, (dialog, which) -> {
+                    dialog.dismiss();
+                    AppCulture.select(languageTags[which]);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void editServer(String serverId) {

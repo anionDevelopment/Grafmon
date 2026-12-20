@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file is generated out of the translations in "Other/Resources/Translations". Do not modify. -->
+<resources>
+    <string name="home">ホーム &gt;</string>
+    <string name="settings">コンテンツ</string>
+    <string name="save">保存する</string>
+    <string name="delete">削除</string>
+    <string name="choose">お問い合わせ</string>
+    <string name="remove">削除</string>
+    <string name="grafana_servers">Grafana サーバー</string>
+    <string name="no_servers">Grafana-server は設定されていません。 設定に追加します.</string>
+    <string name="add_server">サーバーの追加</string>
+    <string name="edit_server">編集サーバー</string>
+    <string name="server_label">ラベル(任意)</string>
+    <string name="server_label_hint">空の場合、URLのドメインが使用されます</string>
+    <string name="server_url">グラファナインスタンスのURL</string>
+    <string name="username">ユーザ名</string>
+    <string name="password">パスワード</string>
+    <string name="invalid_server_url">URL は http:// または https:// で起動し、ホストを含む必要があります.</string>
+    <string name="username_missing">ユーザー名は空でなければなりません.</string>
+    <string name="password_missing">パスワードは空にしないでください.</string>
+    <string name="unencrypted_connection_title">暗号化されていない接続</string>
+    <string name="unencrypted_connection_message">サーバが保存されました。 その URL は http:// から始まります。そのため、接続は暗号化されません。パスワードとダッシュボードの内容は、同じネットワークで他の人から読み込むことができます。 代わりに https:// を使用することをお勧めします.</string>
+    <string name="status_checking">チェックが実行されている</string>
+    <string name="status_ok">サーバが到達可能でログイン作業</string>
+    <string name="status_login_failed">ログインが機能しない</string>
+    <string name="status_unreachable">サーバは到達できません</string>
+    <string name="login_failed_title">ログインは機能しません</string>
+    <string name="server_unreachable_title">サーバーが到達できない</string>
+    <string name="loading_dashboards">ダッシュボードの読み込み..</string>
+    <string name="no_dashboards">ダッシュボードが見つかりません.</string>
+    <string name="loading_dashboards_failed">ダッシュボードの読み込みに失敗: %1$s</string>
+    <string name="copy_link">コピーリンク</string>
+    <string name="link_to_grafana">グラファナリンク</string>
+    <string name="link_copied">%1$s をコピーしました</string>
+    <string name="default_dashboard">デフォルトダッシュボード</string>
+    <string name="no_default_dashboard">デフォルトのダッシュボードセットはありません.</string>
+    <string name="default_dashboard_description">%2$s の %1$s がホーム画面に表示されます(到達可能でログインできる場合)。</string>
+    <string name="loading_default_dashboard">デフォルトのダッシュボードを読み込む..</string>
+    <string name="default_dashboard_not_shown">%2$s のデフォルトダッシュボード %1$s を表示できません。サーバーリストには、サーバーに到達可能かどうかとログインできるかどうかが表示されます。</string>
+    <string name="choose_server">サーバーを選択</string>
+    <string name="choose_dashboard">ダッシュボードの選択</string>
+    <string name="language">用語集</string>
+    <string name="language_system">システムデフォルト</string>
+</resources>

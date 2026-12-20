@@ -3,7 +3,7 @@ package de.aniondev.grafmon.servers;
 import java.util.Objects;
 
 /**
- * The dashboard which is shown directly when the app is started.
+ * The dashboard which is shown on the home-screen.
  */
 public final class DefaultDashboard {
 

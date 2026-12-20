@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="android" original="src/main/res/values">
+    <unit id="string.home">
+      <segment state="initial">
+        <source>Home</source>
+      </segment>
+    </unit>
+    <unit id="string.settings">
+      <segment state="initial">
+        <source>Settings</source>
+      </segment>
+    </unit>
+    <unit id="string.version_name">
+      <segment state="initial">
+        <source>Version %1$s</source>
+      </segment>
+    </unit>
+    <unit id="string.save">
+      <segment state="initial">
+        <source>Save</source>
+      </segment>
+    </unit>
+    <unit id="string.delete">
+      <segment state="initial">
+        <source>Delete</source>
+      </segment>
+    </unit>
+    <unit id="string.choose">
+      <segment state="initial">
+        <source>Choose</source>
+      </segment>
+    </unit>
+    <unit id="string.remove">
+      <segment state="initial">
+        <source>Remove</source>
+      </segment>
+    </unit>
+    <unit id="string.grafana_servers">
+      <segment state="initial">
+        <source>Grafana-servers</source>
+      </segment>
+    </unit>
+    <unit id="string.no_servers">
+      <segment state="initial">
+        <source>No grafana-server is configured. Add one in the settings.</source>
+      </segment>
+    </unit>
+    <unit id="string.add_server">
+      <segment state="initial">
+        <source>Add server</source>
+      </segment>
+    </unit>
+    <unit id="string.edit_server">
+      <segment state="initial">
+        <source>Edit server</source>
+      </segment>
+    </unit>
+    <unit id="string.server_label">
+      <segment state="initial">
+        <source>Label (optional)</source>
+      </segment>
+    </unit>
+    <unit id="string.server_label_hint">
+      <segment state="initial">
+        <source>If empty, the domain of the URL is used</source>
+      </segment>
+    </unit>
+    <unit id="string.server_url">
+      <segment state="initial">
+        <source>URL of the grafana-instance</source>
+      </segment>
+    </unit>
+    <unit id="string.username">
+      <segment state="initial">
+        <source>Username</source>
+      </segment>
+    </unit>
+    <unit id="string.password">
+      <segment state="initial">
+        <source>Password</source>
+      </segment>
+    </unit>
+    <unit id="string.invalid_server_url">
+      <segment state="initial">
+        <source>The URL must start with http:// or https:// and contain a host.</source>
+      </segment>
+    </unit>
+    <unit id="string.username_missing">
+      <segment state="initial">
+        <source>The username must not be empty.</source>
+      </segment>
+    </unit>
+    <unit id="string.password_missing">
+      <segment state="initial">
+        <source>The password must not be empty.</source>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_title">
+      <segment state="initial">
+        <source>Unencrypted connection</source>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_message">
+      <segment state="initial">
+        <source>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</source>
+      </segment>
+    </unit>
+    <unit id="string.status_checking">
+      <segment state="initial">
+        <source>The check is running</source>
+      </segment>
+    </unit>
+    <unit id="string.status_ok">
+      <segment state="initial">
+        <source>The server is reachable and the login works</source>
+      </segment>
+    </unit>
+    <unit id="string.status_login_failed">
+      <segment state="initial">
+        <source>The login does not work</source>
+      </segment>
+    </unit>
+    <unit id="string.status_unreachable">
+      <segment state="initial">
+        <source>The server is not reachable</source>
+      </segment>
+    </unit>
+    <unit id="string.login_failed_title">
+      <segment state="initial">
+        <source>Login does not work</source>
+      </segment>
+    </unit>
+    <unit id="string.server_unreachable_title">
+      <segment state="initial">
+        <source>Server not reachable</source>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards">
+      <segment state="initial">
+        <source>Loading dashboards…</source>
+      </segment>
+    </unit>
+    <unit id="string.no_dashboards">
+      <segment state="initial">
+        <source>No dashboards found.</source>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards_failed">
+      <segment state="initial">
+        <source>Loading the dashboards failed: %1$s</source>
+      </segment>
+    </unit>
+    <unit id="string.copy_link">
+      <segment state="initial">
+        <source>Copy link</source>
+      </segment>
+    </unit>
+    <unit id="string.link_to_grafana">
+      <segment state="initial">
+        <source>Link to grafana</source>
+      </segment>
+    </unit>
+    <unit id="string.link_copied">
+      <segment state="initial">
+        <source>Copied %1$s</source>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard">
+      <segment state="initial">
+        <source>Default dashboard</source>
+      </segment>
+    </unit>
+    <unit id="string.no_default_dashboard">
+      <segment state="initial">
+        <source>No default dashboard set.</source>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_description">
+      <segment state="initial">
+        <source>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</source>
+      </segment>
+    </unit>
+    <unit id="string.loading_default_dashboard">
+      <segment state="initial">
+        <source>Loading default dashboard…</source>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_not_shown">
+      <segment state="initial">
+        <source>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</source>
+      </segment>
+    </unit>
+    <unit id="string.choose_server">
+      <segment state="initial">
+        <source>Choose server</source>
+      </segment>
+    </unit>
+    <unit id="string.choose_dashboard">
+      <segment state="initial">
+        <source>Choose dashboard</source>
+      </segment>
+    </unit>
+    <unit id="string.language">
+      <segment state="initial">
+        <source>Language</source>
+      </segment>
+    </unit>
+    <unit id="string.language_system">
+      <segment state="initial">
+        <source>System default</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="zh">
+  <file id="android" original="src/main/res/values">
+    <unit id="string.home">
+      <segment state="translated">
+        <source>Home</source>
+        <target>主页</target>
+      </segment>
+    </unit>
+    <unit id="string.settings">
+      <segment state="translated">
+        <source>Settings</source>
+        <target>设置</target>
+      </segment>
+    </unit>
+    <unit id="string.version_name">
+      <segment state="translated">
+        <source>Version %1$s</source>
+        <target>版本 %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.save">
+      <segment state="translated">
+        <source>Save</source>
+        <target>保存</target>
+      </segment>
+    </unit>
+    <unit id="string.delete">
+      <segment state="translated">
+        <source>Delete</source>
+        <target>删除</target>
+      </segment>
+    </unit>
+    <unit id="string.choose">
+      <segment state="translated">
+        <source>Choose</source>
+        <target>选择</target>
+      </segment>
+    </unit>
+    <unit id="string.remove">
+      <segment state="translated">
+        <source>Remove</source>
+        <target>移除</target>
+      </segment>
+    </unit>
+    <unit id="string.grafana_servers">
+      <segment state="translated">
+        <source>Grafana-servers</source>
+        <target>Grafana 服务器</target>
+      </segment>
+    </unit>
+    <unit id="string.no_servers">
+      <segment state="translated">
+        <source>No grafana-server is configured. Add one in the settings.</source>
+        <target>未配置 Grafana 服务器。请在设置中添加一个。</target>
+      </segment>
+    </unit>
+    <unit id="string.add_server">
+      <segment state="translated">
+        <source>Add server</source>
+        <target>添加服务器</target>
+      </segment>
+    </unit>
+    <unit id="string.edit_server">
+      <segment state="translated">
+        <source>Edit server</source>
+        <target>编辑服务器</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label">
+      <segment state="translated">
+        <source>Label (optional)</source>
+        <target>标签（可选）</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label_hint">
+      <segment state="translated">
+        <source>If empty, the domain of the URL is used</source>
+        <target>如果为空，则使用 URL 的域名</target>
+      </segment>
+    </unit>
+    <unit id="string.server_url">
+      <segment state="translated">
+        <source>URL of the grafana-instance</source>
+        <target>Grafana 实例的 URL</target>
+      </segment>
+    </unit>
+    <unit id="string.username">
+      <segment state="translated">
+        <source>Username</source>
+        <target>用户名</target>
+      </segment>
+    </unit>
+    <unit id="string.password">
+      <segment state="translated">
+        <source>Password</source>
+        <target>密码</target>
+      </segment>
+    </unit>
+    <unit id="string.invalid_server_url">
+      <segment state="translated">
+        <source>The URL must start with http:// or https:// and contain a host.</source>
+        <target>URL 必须以 http:// 或 https:// 开头并包含主机。</target>
+      </segment>
+    </unit>
+    <unit id="string.username_missing">
+      <segment state="translated">
+        <source>The username must not be empty.</source>
+        <target>用户名不能为空。</target>
+      </segment>
+    </unit>
+    <unit id="string.password_missing">
+      <segment state="translated">
+        <source>The password must not be empty.</source>
+        <target>密码不能为空。</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_title">
+      <segment state="translated">
+        <source>Unencrypted connection</source>
+        <target>未加密的连接</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_message">
+      <segment state="translated">
+        <source>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</source>
+        <target>服务器已保存。其 URL 以 http:// 开头，因此连接未加密：同一网络中的其他人可以读取密码和仪表板的内容。强烈建议改用 https://。</target>
+      </segment>
+    </unit>
+    <unit id="string.status_checking">
+      <segment state="translated">
+        <source>The check is running</source>
+        <target>正在检查</target>
+      </segment>
+    </unit>
+    <unit id="string.status_ok">
+      <segment state="translated">
+        <source>The server is reachable and the login works</source>
+        <target>服务器可访问且登录有效</target>
+      </segment>
+    </unit>
+    <unit id="string.status_login_failed">
+      <segment state="translated">
+        <source>The login does not work</source>
+        <target>登录无效</target>
+      </segment>
+    </unit>
+    <unit id="string.status_unreachable">
+      <segment state="translated">
+        <source>The server is not reachable</source>
+        <target>无法访问服务器</target>
+      </segment>
+    </unit>
+    <unit id="string.login_failed_title">
+      <segment state="translated">
+        <source>Login does not work</source>
+        <target>登录无效</target>
+      </segment>
+    </unit>
+    <unit id="string.server_unreachable_title">
+      <segment state="translated">
+        <source>Server not reachable</source>
+        <target>无法访问服务器</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards">
+      <segment state="translated">
+        <source>Loading dashboards…</source>
+        <target>正在加载仪表板…</target>
+      </segment>
+    </unit>
+    <unit id="string.no_dashboards">
+      <segment state="translated">
+        <source>No dashboards found.</source>
+        <target>未找到仪表板。</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards_failed">
+      <segment state="translated">
+        <source>Loading the dashboards failed: %1$s</source>
+        <target>加载仪表板失败：%1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.copy_link">
+      <segment state="translated">
+        <source>Copy link</source>
+        <target>复制链接</target>
+      </segment>
+    </unit>
+    <unit id="string.link_to_grafana">
+      <segment state="translated">
+        <source>Link to grafana</source>
+        <target>Grafana 链接</target>
+      </segment>
+    </unit>
+    <unit id="string.link_copied">
+      <segment state="translated">
+        <source>Copied %1$s</source>
+        <target>已复制 %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard">
+      <segment state="translated">
+        <source>Default dashboard</source>
+        <target>默认仪表板</target>
+      </segment>
+    </unit>
+    <unit id="string.no_default_dashboard">
+      <segment state="translated">
+        <source>No default dashboard set.</source>
+        <target>未设置默认仪表板。</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_description">
+      <segment state="translated">
+        <source>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</source>
+        <target>%2$s 上的 %1$s 将显示在主屏幕上（如果可以访问且登录有效）。</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_default_dashboard">
+      <segment state="translated">
+        <source>Loading default dashboard…</source>
+        <target>正在加载默认仪表板…</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_not_shown">
+      <segment state="translated">
+        <source>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</source>
+        <target>无法显示 %2$s 上的默认仪表板 %1$s。服务器列表会显示服务器是否可访问以及登录是否有效。</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_server">
+      <segment state="translated">
+        <source>Choose server</source>
+        <target>选择服务器</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_dashboard">
+      <segment state="translated">
+        <source>Choose dashboard</source>
+        <target>选择仪表板</target>
+      </segment>
+    </unit>
+    <unit id="string.language">
+      <segment state="translated">
+        <source>Language</source>
+        <target>语言</target>
+      </segment>
+    </unit>
+    <unit id="string.language_system">
+      <segment state="translated">
+        <source>System default</source>
+        <target>系统默认</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

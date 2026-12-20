@@ -5,8 +5,9 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <ListView
-        android:id="@+id/server_list"
+    <!-- The web-view which shows the default-dashboard is added here. -->
+    <FrameLayout
+        android:id="@+id/dashboard_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
@@ -17,7 +18,6 @@
         android:layout_gravity="center"
         android:gravity="center"
         android:padding="24dp"
-        android:text="@string/no_servers"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
 
 </FrameLayout>

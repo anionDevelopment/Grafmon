@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file is generated out of the translations in "Other/Resources/Translations". Do not modify. -->
+<resources>
+    <string name="home">Home</string>
+    <string name="settings">Ajustes</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Suprimir</string>
+    <string name="choose">Elija</string>
+    <string name="remove">Retirar</string>
+    <string name="grafana_servers">Grafana-servidores</string>
+    <string name="no_servers">No grafana-servidor está configurado. Añadir uno en la configuración.</string>
+    <string name="add_server">Agregar servidor</string>
+    <string name="edit_server">Editar servidor</string>
+    <string name="server_label">Etiqueta (opcional)</string>
+    <string name="server_label_hint">Si está vacío, se utiliza el dominio de la URL</string>
+    <string name="server_url">URL de la posición grafana</string>
+    <string name="username">Nombre de usuario</string>
+    <string name="password">Contraseña</string>
+    <string name="invalid_server_url">La URL debe comenzar con http:// o https:// y contener un host.</string>
+    <string name="username_missing">El nombre de usuario no debe estar vacío.</string>
+    <string name="password_missing">La contraseña no debe estar vacía.</string>
+    <string name="unencrypted_connection_title">Conexión no cifrada</string>
+    <string name="unencrypted_connection_message">El servidor fue salvado. Su URL comienza con http://, por lo que la conexión no está encriptada: la contraseña y el contenido de los paneles pueden ser leídos por otros en la misma red. It is strongly recommended to use https:// instead.</string>
+    <string name="status_checking">El cheque está funcionando</string>
+    <string name="status_ok">El servidor es accesible y el login funciona</string>
+    <string name="status_login_failed">El login no funciona</string>
+    <string name="status_unreachable">El servidor no es accesible</string>
+    <string name="login_failed_title">Iniciar sesión no funciona</string>
+    <string name="server_unreachable_title">Servidor no accesible</string>
+    <string name="loading_dashboards">Carga de tableros..</string>
+    <string name="no_dashboards">No hay tableros.</string>
+    <string name="loading_dashboards_failed">Carga de los paneles falló: %1$s</string>
+    <string name="copy_link">Copiar el enlace</string>
+    <string name="link_to_grafana">Enlace a grafana</string>
+    <string name="link_copied">Copied %1$s</string>
+    <string name="default_dashboard">Default dashboard</string>
+    <string name="no_default_dashboard">No hay sistema de panel predeterminado.</string>
+    <string name="default_dashboard_description">%1$s en %2$s se muestra en la pantalla de inicio (si es accesible y funciona el login).</string>
+    <string name="loading_default_dashboard">Carga de panel predeterminado..</string>
+    <string name="default_dashboard_not_shown">El dashboard predeterminado %1$s en %2$s no se puede mostrar. La lista de servidores indica si el servidor es accesible y el login funciona.</string>
+    <string name="choose_server">Elija servidor</string>
+    <string name="choose_dashboard">Elija el panel de mando</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Por defecto del sistema</string>
+</resources>

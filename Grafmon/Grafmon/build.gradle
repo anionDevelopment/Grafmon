@@ -6,6 +6,12 @@ plugins {
     id 'jacoco'
 }
 
+// Reads the id of the current commit out of the constant "CommitId" of the codeunit. It is empty if the file does not exist.
+def readCommitId() {
+    def commitIdFile = file('../Other/Resources/Constants/CommitId.value.txt')
+    return commitIdFile.exists() ? commitIdFile.text.trim() : ''
+}
+
 android {
     namespace = 'de.aniondev.grafmon'
     compileSdk = 36
@@ -15,8 +21,14 @@ android {
         minSdk = 26
         targetSdk = 36
         // versionCode and versionName are set by the build (see Other/CommonTasks.py) out of the version of the codeunit.
-        versionCode = 1000006
-        versionName = "1.0.6"
+        versionCode = 1000007
+        versionName = "1.0.7"
+        // The id of the current commit is written by the build (see Other/CommonTasks.py) into a constant-file of the codeunit.
+        buildConfigField 'String', 'COMMIT_ID', "\"${readCommitId()}\""
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     // A productive build is signed with the upload-key for Google Play: ScriptCollection gives it to the gradle-run on the

@@ -26,7 +26,7 @@ import org.robolectric.annotation.GraphicsMode;
 
 import de.aniondev.grafmon.BackgroundExecution;
 import de.aniondev.grafmon.DashboardsActivity;
-import de.aniondev.grafmon.HomeActivity;
+import de.aniondev.grafmon.ServersActivity;
 import de.aniondev.grafmon.grafana.FakeGrafanaServer;
 import de.aniondev.grafmon.servers.DefaultDashboardRepository;
 import de.aniondev.grafmon.servers.FakePasswordCipher;
@@ -110,10 +110,10 @@ public class PlayStoreScreenshots {
     }
 
     @Test
-    public void homeScreen() {
-        Robolectric.buildActivity(HomeActivity.class).setup();
+    public void serverList() {
+        Robolectric.buildActivity(ServersActivity.class).setup();
 
-        captureScreen("1-home-screen");
+        captureScreen("1-server-list");
     }
 
     @Test

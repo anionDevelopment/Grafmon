@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file is generated out of the translations in "Other/Resources/Translations". Do not modify. -->
+<resources>
+    <string name="home">Zuhause</string>
+    <string name="settings">Einstellungen</string>
+    <string name="save">Sparen</string>
+    <string name="delete">Löschung</string>
+    <string name="choose">Wählen</string>
+    <string name="remove">Entfernen</string>
+    <string name="grafana_servers">Grafana-Server</string>
+    <string name="no_servers">Es ist kein Grafana-Server konfiguriert. Fügen Sie eine in den Einstellungen hinzu.</string>
+    <string name="add_server">Server hinzufügen</string>
+    <string name="edit_server">Server bearbeiten</string>
+    <string name="server_label">Etikett (fakultativ)</string>
+    <string name="server_label_hint">Wenn leer, wird die Domain der URL verwendet</string>
+    <string name="server_url">URL der grafana-instance</string>
+    <string name="username">Benutzername</string>
+    <string name="password">Passwort</string>
+    <string name="invalid_server_url">Die URL muss mit http:// oder https:// beginnen und einen Host enthalten.</string>
+    <string name="username_missing">Der Benutzername darf nicht leer sein.</string>
+    <string name="password_missing">Das Passwort darf nicht leer sein.</string>
+    <string name="unencrypted_connection_title">Unverschlüsselte Verbindung</string>
+    <string name="unencrypted_connection_message">Der Server wurde gerettet. Die URL beginnt mit http://, so dass die Verbindung nicht verschlüsselt ist: Das Passwort und der Inhalt der Dashboards können von anderen im selben Netzwerk gelesen werden. Es wird dringend empfohlen, stattdessen https:// zu verwenden.</string>
+    <string name="status_checking">Der Check läuft</string>
+    <string name="status_ok">Der Server ist erreichbar und das Login funktioniert</string>
+    <string name="status_login_failed">Login funktioniert nicht</string>
+    <string name="status_unreachable">Server ist nicht erreichbar</string>
+    <string name="login_failed_title">Login funktioniert nicht</string>
+    <string name="server_unreachable_title">Server nicht erreichbar</string>
+    <string name="loading_dashboards">Lade-Dashboards..</string>
+    <string name="no_dashboards">Keine Dashboards gefunden.</string>
+    <string name="loading_dashboards_failed">Das Laden der Dashboards ist fehlgeschlagen: %1$s</string>
+    <string name="copy_link">Kopierlink</string>
+    <string name="link_to_grafana">Link zu grafana</string>
+    <string name="link_copied">Kopiert %1$s</string>
+    <string name="default_dashboard">Standard-Dashboard</string>
+    <string name="no_default_dashboard">Kein Standard-Dashboard-Set.</string>
+    <string name="default_dashboard_description">%1$s auf %2$s wird auf dem home-bildschirm angezeigt (wenn es erreichbar ist und das login funktioniert).</string>
+    <string name="loading_default_dashboard">Standard-Dashboard laden..</string>
+    <string name="default_dashboard_not_shown">Das Standard-Dashboard %1$s auf %2$s kann nicht angezeigt werden. Die Serverliste gibt an, ob der Server erreichbar ist und das Login funktioniert.</string>
+    <string name="choose_server">Wählen Sie den Server</string>
+    <string name="choose_dashboard">Wählen Sie Dashboard</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemfehler</string>
+</resources>

@@ -1,6 +1,7 @@
 package de.aniondev.grafmon;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Application;
@@ -58,11 +59,34 @@ public class AppVersionTests {
 
         TextView versionText = activity.findViewById(R.id.version_text);
 
-        assertEquals("Version " + VERSION_NAME, versionText.getText().toString());
+        assertEquals(AppVersion.formatDisplayVersion(VERSION_NAME, BuildConfig.COMMIT_ID), versionText.getText().toString());
     }
 
     @Test
     public void versionNameIsTheOneOfThePackage() {
         assertEquals(VERSION_NAME, AppVersion.getVersionName(application));
+    }
+
+    @Test
+    public void displayVersionContainsTheFirstSixCharactersOfTheCommitId() {
+        assertEquals("v1.2.3 (abcdef)", AppVersion.formatDisplayVersion("1.2.3", "abcdef0123456789"));
+    }
+
+    @Test
+    public void displayVersionKeepsAShortCommitIdAsItIs() {
+        assertEquals("v1.2.3 (abc)", AppVersion.formatDisplayVersion("1.2.3", "abc\n"));
+    }
+
+    @Test
+    public void displayVersionOmitsTheBracketsWithoutCommitId() {
+        assertEquals("v1.2.3", AppVersion.formatDisplayVersion("1.2.3", ""));
+    }
+
+    @Test
+    public void displayVersionOfTheAppEndsWithTheShortCommitIdOfTheBuild() {
+        String displayVersion = AppVersion.getDisplayVersion(application);
+
+        assertEquals(AppVersion.formatDisplayVersion(VERSION_NAME, BuildConfig.COMMIT_ID), displayVersion);
+        assertTrue(displayVersion.startsWith("v" + VERSION_NAME));
     }
 }

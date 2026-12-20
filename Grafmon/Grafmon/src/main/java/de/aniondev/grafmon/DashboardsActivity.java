@@ -51,12 +51,13 @@ public final class DashboardsActivity extends AppCompatActivity {
         ListView dashboardList = findViewById(R.id.dashboard_list);
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, dashboards);
         dashboardList.setAdapter(adapter);
-        dashboardList.setOnItemClickListener((parent, view, position, id) -> Navigation.showDashboard(this, new OpenableDashboard(urls, session, dashboards.get(position)), false));
+        dashboardList.setOnItemClickListener((parent, view, position, id) -> Navigation.showDashboard(this, new OpenableDashboard(urls, session, dashboards.get(position))));
 
         server = new ServerRepository(this).get(getIntent().getStringExtra(EXTRA_SERVER_ID));
         if (server == null) {
             // The server was deleted in the meantime.
-            Navigation.showHomeScreen(this);
+            Navigation.showServerList(this);
+            finish();
             return;
         }
         setTitle(server.getLabel());

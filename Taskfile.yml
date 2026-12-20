@@ -32,6 +32,16 @@ tasks:
       - baseupdatedependencies
       - bud
 
+  Translate:
+    desc: "Translate"
+    silent: true
+    dir: "./Grafmon/Other"
+    cmds:
+      - "python Translate.py {{.CLI_ARGS}}"
+    aliases:
+      - translate
+      - t
+
   UpdatePictures:
     desc: "Update: Pictures"
     silent: true

@@ -18,17 +18,25 @@
         tools:targetApi="33">
 
         <activity
+            android:name=".HomeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+
+        <!-- The launcher-entry keeps the name ".StartActivity", because shortcuts which users created for the app refer to it. -->
+        <activity-alias
             android:name=".StartActivity"
-            android:exported="true">
+            android:exported="true"
+            android:targetActivity=".HomeActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
-            android:name=".HomeActivity"
-            android:exported="false" />
+            android:name=".ServersActivity"
+            android:exported="false"
+            android:label="@string/grafana_servers" />
 
         <activity
             android:name=".DashboardsActivity"
@@ -47,6 +55,16 @@
         <activity
             android:name=".ServerEditActivity"
             android:exported="false" />
+
+        <!-- Lets AppCompat store the language which the user chose in the app on android 12 and older (see AppCulture). -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
     </application>
 
 </manifest>

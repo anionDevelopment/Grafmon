@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This file is generated out of the translations in "Other/Resources/Translations". Do not modify. -->
+<resources>
+    <string name="home">Домой</string>
+    <string name="settings">Настройки</string>
+    <string name="save">Спасти</string>
+    <string name="delete">Исключить</string>
+    <string name="choose">Выбрать</string>
+    <string name="remove">Удалить</string>
+    <string name="grafana_servers">Серверы графаны</string>
+    <string name="no_servers">Графана-сервер не настроен. Добавьте один в настройках.</string>
+    <string name="add_server">Добавить сервер</string>
+    <string name="edit_server">Редактировать сервер</string>
+    <string name="server_label">Метка (необязательно)</string>
+    <string name="server_label_hint">Если пуст, домен URL используется</string>
+    <string name="server_url">URL-адрес организации «Графана»</string>
+    <string name="username">Имя пользователя</string>
+    <string name="password">Пароль</string>
+    <string name="invalid_server_url">URL должен начинаться с http:// или https:// и содержать хост.</string>
+    <string name="username_missing">Имя пользователя не должно быть пустым.</string>
+    <string name="password_missing">Пароль не должен быть пустым.</string>
+    <string name="unencrypted_connection_title">Незашифрованное соединение</string>
+    <string name="unencrypted_connection_message">Сервер был сохранен. Его URL начинается с http://, поэтому соединение не шифруется: пароль и содержимое панели инструментов могут быть прочитаны другими в той же сети. Вместо этого рекомендуется использовать https://.</string>
+    <string name="status_checking">Проверка продолжается</string>
+    <string name="status_ok">Сервер доступен и логин работает</string>
+    <string name="status_login_failed">Логин не работает</string>
+    <string name="status_unreachable">Сервер недоступен</string>
+    <string name="login_failed_title">Логин не работает</string>
+    <string name="server_unreachable_title">Сервер недоступен</string>
+    <string name="loading_dashboards">Загрузка приборных панелей..</string>
+    <string name="no_dashboards">Никаких приборных панелей не найдено.</string>
+    <string name="loading_dashboards_failed">Не удалось загрузить дашборды: %1$s</string>
+    <string name="copy_link">Копировать ссылку</string>
+    <string name="link_to_grafana">Ссылка на Графана</string>
+    <string name="link_copied">Скопировано: %1$s</string>
+    <string name="default_dashboard">Dashboard по умолчанию</string>
+    <string name="no_default_dashboard">Нет набора приборной панели по умолчанию.</string>
+    <string name="default_dashboard_description">%1$s на %2$s отображается на главном экране (если он доступен и вход работает).</string>
+    <string name="loading_default_dashboard">Загрузка дефолтной панели..</string>
+    <string name="default_dashboard_not_shown">Дашборд по умолчанию %1$s на %2$s не может быть показан. В списке серверов указано, доступен ли сервер и работает ли вход.</string>
+    <string name="choose_server">Выберите сервер</string>
+    <string name="choose_dashboard">Выберите приборную панель</string>
+    <string name="language">Язык языка</string>
+    <string name="language_system">Система по умолчанию</string>
+</resources>

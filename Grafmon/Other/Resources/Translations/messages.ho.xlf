@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ho">
+  <file id="android" original="src/main/res/values">
+    <unit id="string.home">
+      <segment state="initial" subState="sc:fallback">
+        <source>Home</source>
+        <target>Home</target>
+      </segment>
+    </unit>
+    <unit id="string.settings">
+      <segment state="initial" subState="sc:fallback">
+        <source>Settings</source>
+        <target>Settings</target>
+      </segment>
+    </unit>
+    <unit id="string.version_name">
+      <segment state="initial" subState="sc:fallback">
+        <source>Version %1$s</source>
+        <target>Version %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.save">
+      <segment state="initial" subState="sc:fallback">
+        <source>Save</source>
+        <target>Save</target>
+      </segment>
+    </unit>
+    <unit id="string.delete">
+      <segment state="initial" subState="sc:fallback">
+        <source>Delete</source>
+        <target>Delete</target>
+      </segment>
+    </unit>
+    <unit id="string.choose">
+      <segment state="initial" subState="sc:fallback">
+        <source>Choose</source>
+        <target>Choose</target>
+      </segment>
+    </unit>
+    <unit id="string.remove">
+      <segment state="initial" subState="sc:fallback">
+        <source>Remove</source>
+        <target>Remove</target>
+      </segment>
+    </unit>
+    <unit id="string.grafana_servers">
+      <segment state="initial" subState="sc:fallback">
+        <source>Grafana-servers</source>
+        <target>Grafana-servers</target>
+      </segment>
+    </unit>
+    <unit id="string.no_servers">
+      <segment state="initial" subState="sc:fallback">
+        <source>No grafana-server is configured. Add one in the settings.</source>
+        <target>No grafana-server is configured. Add one in the settings.</target>
+      </segment>
+    </unit>
+    <unit id="string.add_server">
+      <segment state="initial" subState="sc:fallback">
+        <source>Add server</source>
+        <target>Add server</target>
+      </segment>
+    </unit>
+    <unit id="string.edit_server">
+      <segment state="initial" subState="sc:fallback">
+        <source>Edit server</source>
+        <target>Edit server</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label">
+      <segment state="initial" subState="sc:fallback">
+        <source>Label (optional)</source>
+        <target>Label (optional)</target>
+      </segment>
+    </unit>
+    <unit id="string.server_label_hint">
+      <segment state="initial" subState="sc:fallback">
+        <source>If empty, the domain of the URL is used</source>
+        <target>If empty, the domain of the URL is used</target>
+      </segment>
+    </unit>
+    <unit id="string.server_url">
+      <segment state="initial" subState="sc:fallback">
+        <source>URL of the grafana-instance</source>
+        <target>URL of the grafana-instance</target>
+      </segment>
+    </unit>
+    <unit id="string.username">
+      <segment state="initial" subState="sc:fallback">
+        <source>Username</source>
+        <target>Username</target>
+      </segment>
+    </unit>
+    <unit id="string.password">
+      <segment state="initial" subState="sc:fallback">
+        <source>Password</source>
+        <target>Password</target>
+      </segment>
+    </unit>
+    <unit id="string.invalid_server_url">
+      <segment state="initial" subState="sc:fallback">
+        <source>The URL must start with http:// or https:// and contain a host.</source>
+        <target>The URL must start with http:// or https:// and contain a host.</target>
+      </segment>
+    </unit>
+    <unit id="string.username_missing">
+      <segment state="initial" subState="sc:fallback">
+        <source>The username must not be empty.</source>
+        <target>The username must not be empty.</target>
+      </segment>
+    </unit>
+    <unit id="string.password_missing">
+      <segment state="initial" subState="sc:fallback">
+        <source>The password must not be empty.</source>
+        <target>The password must not be empty.</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_title">
+      <segment state="initial" subState="sc:fallback">
+        <source>Unencrypted connection</source>
+        <target>Unencrypted connection</target>
+      </segment>
+    </unit>
+    <unit id="string.unencrypted_connection_message">
+      <segment state="initial" subState="sc:fallback">
+        <source>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</source>
+        <target>The server was saved. Its URL starts with http://, so the connection is not encrypted: the password and the content of the dashboards can be read by others in the same network. It is strongly recommended to use https:// instead.</target>
+      </segment>
+    </unit>
+    <unit id="string.status_checking">
+      <segment state="initial" subState="sc:fallback">
+        <source>The check is running</source>
+        <target>The check is running</target>
+      </segment>
+    </unit>
+    <unit id="string.status_ok">
+      <segment state="initial" subState="sc:fallback">
+        <source>The server is reachable and the login works</source>
+        <target>The server is reachable and the login works</target>
+      </segment>
+    </unit>
+    <unit id="string.status_login_failed">
+      <segment state="initial" subState="sc:fallback">
+        <source>The login does not work</source>
+        <target>The login does not work</target>
+      </segment>
+    </unit>
+    <unit id="string.status_unreachable">
+      <segment state="initial" subState="sc:fallback">
+        <source>The server is not reachable</source>
+        <target>The server is not reachable</target>
+      </segment>
+    </unit>
+    <unit id="string.login_failed_title">
+      <segment state="initial" subState="sc:fallback">
+        <source>Login does not work</source>
+        <target>Login does not work</target>
+      </segment>
+    </unit>
+    <unit id="string.server_unreachable_title">
+      <segment state="initial" subState="sc:fallback">
+        <source>Server not reachable</source>
+        <target>Server not reachable</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards">
+      <segment state="initial" subState="sc:fallback">
+        <source>Loading dashboards…</source>
+        <target>Loading dashboards…</target>
+      </segment>
+    </unit>
+    <unit id="string.no_dashboards">
+      <segment state="initial" subState="sc:fallback">
+        <source>No dashboards found.</source>
+        <target>No dashboards found.</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_dashboards_failed">
+      <segment state="initial" subState="sc:fallback">
+        <source>Loading the dashboards failed: %1$s</source>
+        <target>Loading the dashboards failed: %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.copy_link">
+      <segment state="initial" subState="sc:fallback">
+        <source>Copy link</source>
+        <target>Copy link</target>
+      </segment>
+    </unit>
+    <unit id="string.link_to_grafana">
+      <segment state="initial" subState="sc:fallback">
+        <source>Link to grafana</source>
+        <target>Link to grafana</target>
+      </segment>
+    </unit>
+    <unit id="string.link_copied">
+      <segment state="initial" subState="sc:fallback">
+        <source>Copied %1$s</source>
+        <target>Copied %1$s</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard">
+      <segment state="initial" subState="sc:fallback">
+        <source>Default dashboard</source>
+        <target>Default dashboard</target>
+      </segment>
+    </unit>
+    <unit id="string.no_default_dashboard">
+      <segment state="initial" subState="sc:fallback">
+        <source>No default dashboard set.</source>
+        <target>No default dashboard set.</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_description">
+      <segment state="initial" subState="sc:fallback">
+        <source>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</source>
+        <target>%1$s on %2$s is shown on the home-screen (if it is reachable and the login works).</target>
+      </segment>
+    </unit>
+    <unit id="string.loading_default_dashboard">
+      <segment state="initial" subState="sc:fallback">
+        <source>Loading default dashboard…</source>
+        <target>Loading default dashboard…</target>
+      </segment>
+    </unit>
+    <unit id="string.default_dashboard_not_shown">
+      <segment state="initial" subState="sc:fallback">
+        <source>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</source>
+        <target>The default dashboard %1$s on %2$s cannot be shown. The server list states whether the server is reachable and the login works.</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_server">
+      <segment state="initial" subState="sc:fallback">
+        <source>Choose server</source>
+        <target>Choose server</target>
+      </segment>
+    </unit>
+    <unit id="string.choose_dashboard">
+      <segment state="initial" subState="sc:fallback">
+        <source>Choose dashboard</source>
+        <target>Choose dashboard</target>
+      </segment>
+    </unit>
+    <unit id="string.language">
+      <segment state="initial" subState="sc:fallback">
+        <source>Language</source>
+        <target>Language</target>
+      </segment>
+    </unit>
+    <unit id="string.language_system">
+      <segment state="initial" subState="sc:fallback">
+        <source>System default</source>
+        <target>System default</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

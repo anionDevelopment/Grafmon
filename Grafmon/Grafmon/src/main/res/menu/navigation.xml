@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Home" and "Settings" are shown as icons of Material Symbols. Their titles are still used as content-description and
+<!-- "Home", "Servers" and "Settings" are shown as icons of Material Symbols. Their titles are still used as content-description and
      tooltip of the icons. They are always shown in the action-bar (not "ifRoom"), because the action-bar of a narrow
-     screen (360dp) has room for only a few items, so "Home" or "Settings" would otherwise be moved into the
+     screen (360dp) has room for only a few items, so they would otherwise be moved into the
      overflow-menu on pages which add their own items.
      orderInCategory defines the order of the items in the action-bar, including the items of the pages which add their own
-     items (for example menu/dashboards.xml): items of a page come first (200), "Home" and "Settings" come last (300 and 400). -->
+     items (for example menu/dashboards.xml): items of a page come first (200), "Home", "Servers" and "Settings" come last (300, 350 and 400). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -14,6 +14,12 @@
         android:icon="@drawable/ic_home"
         android:orderInCategory="300"
         android:title="@string/home"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_servers"
+        android:icon="@drawable/ic_list"
+        android:orderInCategory="350"
+        android:title="@string/grafana_servers"
         app:showAsAction="always" />
     <item
         android:id="@+id/action_settings"
